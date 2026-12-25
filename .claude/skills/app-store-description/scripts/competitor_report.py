@@ -87,7 +87,9 @@ def main():
         if not d:
             print("  製品ページを読めませんでした（サブタイトル・課金・更新・レビューは不明）")
             continue
-        print(f"  サブタイトル: {d['subtitle'] or 'なし'}")
+        # 未設定のときはカテゴリ名が入っている
+        sub = "" if d["subtitle"] in x.get("genres", []) else d["subtitle"]
+        print(f"  サブタイトル: {sub or 'なし'}")
         print("  課金: " + (" / ".join(f"{n} {v}" for n, v in d["prices"][:6]) or "なし"))
         recent = sum(day >= year_ago for day, _ in d["dates"])
         print(f"  直近1年の更新: {recent}回" + ("以上" if d["dates"] and min(d["dates"])[0] >= year_ago and len(d["dates"]) >= 20 else ""))
