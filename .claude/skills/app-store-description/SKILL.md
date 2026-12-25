@@ -1,6 +1,6 @@
 ---
 name: app-store-description
-description: Use when writing, rewriting, reviewing or localizing App Store or Google Play listing text for an app — 紹介文, 説明文, アプリ名, サブタイトル, キーワード, プロモーションテキスト, 簡単な説明, リリース時のストア掲載文, ASO, 検索対策, 競合分析 — or planning, writing captions for, capturing or reviewing store screenshots (スクリーンショット, スクショの文言, キャッチコピー) — or when an app's listing gets few downloads and its copy needs improving.
+description: Use when writing, rewriting, reviewing or localizing App Store or Google Play listing text for an app — 紹介文, 説明文, アプリ名, サブタイトル, キーワード, プロモーションテキスト, 簡単な説明, リリース時のストア掲載文, ASO, 検索対策, 競合分析 — or planning, writing captions for, generating, capturing or reviewing store screenshots (スクリーンショット, スクショの文言, スクショ作成, キャッチコピー) or the app icon (アイコン) — or when an app's listing gets few downloads and its copy needs improving.
 ---
 
 # アプリ紹介文とスクリーンショットの作成
@@ -12,7 +12,7 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 - **選んでもらうのは、説明文の最初の3行。** 続きは「さらに表示」を押した人しか読まないので、3行・120字以内で「何のアプリか・何が楽になるか」を伝える。
 - **先に目に入るのは、スクリーンショットの1〜3枚目。** 検索結果に並ぶので、大きな文字で「何のアプリか・何が楽になるか」を伝える。
 
-数字の根拠は [references/benchmarks.md](references/benchmarks.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、検索対策と競合調査は [references/aso.md](references/aso.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)、名前とサブタイトルの見直し例は [examples/name-subtitle.md](examples/name-subtitle.md)。
+数字の根拠は [references/benchmarks.md](references/benchmarks.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、検索対策と競合調査は [references/aso.md](references/aso.md)、画像の作成とアイコンは [references/design.md](references/design.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)、名前とサブタイトルの見直し例は [examples/name-subtitle.md](examples/name-subtitle.md)。
 
 ## 手順
 
@@ -21,8 +21,9 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 3. **競合を読む。** `competitor_report.py` で狙う語の上位を見て、共通する語・料金・星3以下の不満を書き出す。競合の不満のうち自分のアプリでは起きないものか、自分にしかない使い勝手を1つ選ぶ。これが冒頭の材料になる。
 4. **下の「掲載文の構成」の順に書く。** 出力は `examples/fridgekeeper.md` と同じ見出しのMarkdownにする。
 5. **スクリーンショットの案を作る。** 下の「スクリーンショット」の節に沿って、順番・見出し・補足・撮る画面を表にする。文章だけを頼まれた場合は省く。
-6. **検査する。** `python3 scripts/check_listing.py <ファイル>` でエラーを0にし、警告は1件ずつ直すか、残す理由を書く。
-7. **渡す。** 完成文に、要確認の一覧と、変えた理由（既存文がある場合）を添える。
+6. **画像を作る。** 画面の画像があれば [references/design.md](references/design.md) を読み、`design.json` を書いて `make_screenshots.py` で提出用を作る。`icon_check.py` と `search_preview.py` で競合と並べ、**できた画像を必ず開いて見て**直す。画面の画像がなければ、撮る画面の一覧を渡す。
+7. **検査する。** `python3 scripts/check_listing.py <ファイル>` でエラーを0にし、警告は1件ずつ直すか、残す理由を書く。
+8. **渡す。** 完成文に、要確認の一覧と、変えた理由（既存文がある場合）を添える。
 
 ## 掲載文の構成（App Store）
 
@@ -117,6 +118,12 @@ python3 scripts/fetch_listings.py search "賞味期限 管理" --limit 20
 python3 scripts/fetch_listings.py chart 6023 --limit 30
 # 競合のスクリーンショットを一覧画像にする（Pillowが必要。画像の配信元 *.mzstatic.com への接続も使う）
 python3 scripts/fetch_screenshots.py search "賞味期限" --limit 6 --out 一覧.png
+# 提出用のスクリーンショットを作る（以下3つはPillowが必要。初回に registry.npmjs.org から書体を取得する）
+python3 scripts/make_screenshots.py design.json --out 出力先
+# アイコンを小さくした見え方と、競合との並び
+python3 scripts/icon_check.py icon.png --search "冷蔵庫管理アプリ" --app <アプリID> --out icon_check.png
+# 検索結果で競合と並んだときの見え方
+python3 scripts/search_preview.py design.json --shots 出力先 --search "冷蔵庫管理アプリ" --out search_preview.png
 # 字数・重複・禁止表現と、スクリーンショット案の検査
 python3 scripts/check_listing.py 原稿.md
 ```
