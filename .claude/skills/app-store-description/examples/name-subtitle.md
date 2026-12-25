@@ -35,3 +35,17 @@
 - 案: `次これ ルーティンタイマー・朝の支度とやることリスト`（26字） ／ `声で次の手順を案内。習慣の記録、カレンダーの取り込みも`（27字）
 - 狙い: ルーティンタイマー（中央値8）、支度 タイマー（1）、朝 ルーティン（1）、朝活（5。キーワード欄に）。「習慣化」「ルーティン管理」は強い。
 - 注意: 公開直後で、検索に反映されていない可能性がある。まず1〜2週間、今の名前で順位を見る。
+
+## 英語（米国）の欄
+
+英語の名前は日本の検索にも効くとみられる（references/aso.md の9）。実際に、冷蔵庫キーパーは日本のストアで「fridge expiration」が1位、オニリマは「nagging reminders」が2位だった。どちらも日本語名にない語。今の英語名は21〜26字で、機能の語を足せるものがある。**米国の表示も変わる**ので、英語圏で見て自然なことを優先した。順位が上がる保証はない。
+
+| アプリ | 今の名前 ／ サブタイトル | 案 |
+|---|---|---|
+| 冷蔵庫キーパー | Fridge Keeper: Expiration ／ Food inventory & shopping list | `Fridge Keeper: Food Expiration`（30字） ／ `Pantry tracker & grocery list`（29字） |
+| カイモノート | Kaimonote - Shopping List ／ Share Lists, Save Your Stores | `Kaimonote: Shared Grocery List`（30字） ／ `Shopping memo sorted by store`（29字） |
+| One Step | One Step: Study Timer ／ Exam countdown & focus timer | `One Step: Exam Countdown Timer`（30字） ／ `Pomodoro focus for your study`（29字） |
+| オニリマ | Onirima: Nagging Reminders ／ Alerts until you mark it done | 変えない |
+| スポットキーパー | Japan Spotbook: Travel Log ／ Pin spots, fill 47 prefectures | 変えない |
+
+次これ Next Step には英語版がない。英語に対応するまでは足さない。

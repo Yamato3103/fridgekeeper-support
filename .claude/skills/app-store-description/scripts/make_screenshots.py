@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from design_common import font, load_design, open_image, rounded
 
-SIZES = {(1320, 2868), (1290, 2796), (1260, 2736), (1284, 2778), (1242, 2688), (2064, 2752), (2048, 2732)}
+SIZES = {(1398, 2034), (2007, 2853), (1320, 2868), (1290, 2796), (1260, 2736), (1284, 2778), (1242, 2688), (2064, 2752), (2048, 2732)}
 COLORS = {"background": ["#EAF3FF", "#D6E8FF"], "text": "#0F1B2D", "note": "#4A5A70", "accent": "#007AFF"}
 
 

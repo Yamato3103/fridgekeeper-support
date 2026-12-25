@@ -1,0 +1,48 @@
+# 情報源と更新の手順（2026年12月25日時点）
+
+## 信頼度
+
+迷ったら上を優先する。下の段の情報だけで掲載文の方針を変えない。
+
+1. **公式** — そのまま従う。
+2. **手元の調査** — 傾向として使う（benchmarks.md、aso.md）。
+3. **方法と件数を公開している外部の調査・実例** — 条件が自分のアプリに近いかを見て、「1件の報告」と書いて使う。
+4. **根拠のない数字やまとめ記事** — 使わない。手元で確かめられる仮説としてだけ扱う。
+
+## 公式
+
+| 知りたいこと | 場所 |
+|---|---|
+| 検索の仕組み | https://developer.apple.com/app-store/search/ |
+| 新機能 | https://developer.apple.com/app-store/whats-new/ |
+| お知らせ（指針の変更など） | https://developer.apple.com/news/ |
+| 製品ページの書き方 | https://developer.apple.com/app-store/product-page/ |
+| 画像・素材の指針 | https://developer.apple.com/app-store/asset-best-practices/ |
+| 画像の寸法 | https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/ |
+| 審査指針（掲載文は2.3） | https://developer.apple.com/app-store/review/guidelines/ |
+| 特集 | https://developer.apple.com/app-store/getting-featured/ |
+| ストアごとの対応言語 | https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/ |
+| Appleの検索順位の論文 | https://arxiv.org/abs/2602.23234 |
+| Google Playの順位の考え方 | https://support.google.com/googleplay/android-developer/answer/9958766?hl=ja |
+| Google Playの検索対策 | https://support.google.com/googleplay/android-developer/answer/4448378?hl=ja |
+| Google Playの掲載情報の指針 | https://support.google.com/googleplay/android-developer/answer/13393723?hl=ja |
+| Google Playの新機能 | https://android-developers.googleblog.com/ と https://google.play/the-latest/ |
+
+## 外部（段3）
+
+| 場所 | 使いどころ | 気をつけること |
+|---|---|---|
+| [RevenueCat](https://www.revenuecat.com/state-of-subscription-apps) | 課金の割合、継続、無料体験 | サブスク中心。日本だけの数字はほぼない |
+| [ConsultMyApp](https://www.consultmyapp.com/blog/-is-apple-now-indexing-screenshot-titles-on-the-app-store) | 画像の文字の検証 | 8本だけ、米国、2025年6月 |
+| [Appfigures](https://appfigures.com/resources) | 順位の変化の速報 | 道具を売る会社。推測と確認済みを分けて読む |
+| [Qiita](https://qiita.com/tags/aso)・[Zenn](https://zenn.dev/topics/aso)・note | 日本の個人開発の実測 | 1人の報告。複数の変更が混ざる |
+
+## 更新の手順
+
+3か月ごと、または大きな更新の前に行う。
+
+1. 公式の「新機能」「お知らせ」「検索の仕組み」を開き、aso.md の6、design.md の7、screenshots.md の8と違うところを直す。
+2. `keyword_suggest.py` と `keyword_check.py` で、狙う語の候補と順位を取り直す。
+3. 外部の記事は、日付、件数、比べ方が書かれているものだけを読む。原文を開けなかったものは「未確認」と書き、数字は使わない。
+4. 新しい説は、手元で確かめられる形にする。例: 英語の欄が効くかは、対応していない言語の名前と比べて確かめた（aso.md の9）。
+5. 直したファイルの日付を更新する。

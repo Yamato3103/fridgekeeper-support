@@ -12,12 +12,12 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 - **選んでもらうのは、説明文の最初の3行。** 続きは「さらに表示」を押した人しか読まないので、3行・120字以内で「何のアプリか・何が楽になるか」を伝える。
 - **先に目に入るのは、スクリーンショットの1〜3枚目。** 検索結果に並ぶので、大きな文字で「何のアプリか・何が楽になるか」を伝える。
 
-数字の根拠は [references/benchmarks.md](references/benchmarks.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、検索対策と競合調査は [references/aso.md](references/aso.md)、画像の作成とアイコンは [references/design.md](references/design.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)、名前とサブタイトルの見直し例は [examples/name-subtitle.md](examples/name-subtitle.md)。
+数字の根拠は [references/benchmarks.md](references/benchmarks.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、検索対策と競合調査は [references/aso.md](references/aso.md)、画像の作成とアイコンは [references/design.md](references/design.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)、名前とサブタイトルの見直し例は [examples/name-subtitle.md](examples/name-subtitle.md)、情報源と更新の手順は [references/sources.md](references/sources.md)。
 
 ## 手順
 
 1. **事実を集める。** 現在の掲載文、サポートページ、プライバシーポリシー、コードから、機能・価格・課金形態・広告の有無・アカウントの要否・データ保存先・対応機種を書き出す。確認できない事項は本文に入れず、「要確認」として依頼者に渡す。
-2. **狙う検索語を決める。** [references/aso.md](references/aso.md) を読む。`keyword_suggest.py` で**実際に使われている言い方**を集め（頭で考えた語だけで決めない）、`keyword_check.py` で上位の強さと今の順位を調べる。評価が100件未満のアプリは、1語の激戦区より「賞味期限管理」「買い物リスト お店別」のような細かい語を狙う。
+2. **狙う検索語を決める。** [references/aso.md](references/aso.md) を読む。`keyword_suggest.py` で**実際に使われている言い方**を集め（頭で考えた語だけで決めない）、`keyword_check.py` で上位の強さと今の順位を調べる。評価が100件未満のアプリは、1語の激戦区より「賞味期限管理」「買い物リスト お店別」のような細かい語を狙う。ルーティン／ルーチンのように書き方で結果が変わる語は、両方を調べる。
 3. **競合を読む。** `competitor_report.py` で狙う語の上位を見て、共通する語・料金・星3以下の不満を書き出す。競合の不満のうち自分のアプリでは起きないものか、自分にしかない使い勝手を1つ選ぶ。これが冒頭の材料になる。
 4. **下の「掲載文の構成」の順に書く。** 出力は `examples/fridgekeeper.md` と同じ見出しのMarkdownにする。
 5. **スクリーンショットの案を作る。** 下の「スクリーンショット」の節に沿って、順番・見出し・補足・撮る画面を表にする。文章だけを頼まれた場合は省く。
@@ -89,7 +89,9 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
   - 詳しい説明も検索対象。主要な語を冒頭と見出しで自然に2〜4回使う。
   - 冒頭は箇条書きや短いコピーでなく、機能を説明する文章にする。記号の見出しは控えめにし、全体で1,000字以上書く。
   - 簡単な説明は40字前後で言い切る。
-  - タイトルに順位（No.1）、価格・宣伝の語、絵文字は使えない。
+  - タイトルに順位（No.1）、価格・宣伝の語（「無料」「広告なし」を含む）、絵文字は使えない。詳しい説明にも順位や割引は書かず、簡単な説明の文をそのまま繰り返さない。
+  - AIとの対話で探す機能（Ask Play）が始まった。「どんな人が・どんな場面で・何をできるか」が文章で分かる説明は、ここでも読み取られやすいと考えられる（効果は未確認）。
+- **英語版がある** → 英語（米国）の名前とサブタイトルは、日本の検索にも効くとみられる。30字ずつの枠を機能の語で埋める（aso.md の9）。
 - **英語版（米国）を作る** → 直訳しない。名前にも説明語を足し（`Name: What It Does`）、機能と利用場面を加えて2,000字以上を目安にする。
 
 ## 審査で止まりやすい点
