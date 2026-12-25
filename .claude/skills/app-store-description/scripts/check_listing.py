@@ -58,10 +58,12 @@ def check(fields):
             top = [x.strip() for x in text.splitlines() if x.strip()][:3]
             if "アプリ" not in "".join(top):
                 warns.append(f"{name}: 最初の3行に「◯◯アプリ」がなく、何のアプリか伝わりにくいです")
-            if re.search(r"ありませんか|いませんか|[?？]$", top[0]):
-                warns.append(f"{name}: 1行目が問いかけです。得られる変化か定義に変えられないか検討してください")
-            if len("".join(top)) > 150:
-                warns.append(f"{name}: 最初の3行が{len(''.join(top))}字。折りたたまれて途中で切れます")
+            if not play and len(top[0]) > 40:
+                warns.append(f"{name}: 1行目が{len(top[0])}字。40字以内が目安です")
+            if not play and len("".join(top)) > 120:
+                warns.append(f"{name}: 最初の3行が{len(''.join(top))}字。120字以内が目安です")
+            if not play and re.search("広告(なし|は?ありません)|(登録|アカウント)[^。]{0,4}(不要|なし)|買い切り", "".join(top)):
+                warns.append(f"{name}: 冒頭で条件面（広告・登録・料金）を売りにしています。使い勝手を先に書けないか検討してください")
             if re.search("課金|有料|プレミアム", text) and not re.search("買い切り|月額|年額|サブスク|自動更新|一度購入", text):
                 warns.append(f"{name}: 課金があるのに、買い切りか月額かが書かれていません")
     if "キーワード" in fields:
@@ -75,6 +77,12 @@ def check(fields):
                 warns.append(f"キーワード: 「{w}」は名前かサブタイトルにあるので不要です")
         for w in sorted({w for w in words if words.count(w) > 1}):
             warns.append(f"キーワード: 「{w}」が重複しています")
+    name_, sub_ = fields.get("アプリ名", ""), fields.get("サブタイトル", "")
+    for w in dict.fromkeys(re.findall(r"[一-龥]{2,}|[ァ-ヶー]{3,}|[A-Za-z]{3,}", sub_)):
+        if w in name_:
+            warns.append(f"サブタイトル: 「{w}」は名前にもあります。別の語にすると見つかる組み合わせが増えます")
+    if name_ and len(name_) < 20:
+        warns.append(f"アプリ名: {len(name_)}字。検索される語を足せます")
     return errors, warns
 
 
