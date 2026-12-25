@@ -1,6 +1,6 @@
 ---
 name: app-store-description
-description: Use when writing, rewriting, reviewing or localizing App Store or Google Play listing text for an app — 紹介文, 説明文, アプリ名, サブタイトル, キーワード, プロモーションテキスト, 簡単な説明, リリース時のストア掲載文, ASO — or planning, writing captions for, capturing or reviewing store screenshots (スクリーンショット, スクショの文言, キャッチコピー) — or when an app's listing gets few downloads and its copy needs improving.
+description: Use when writing, rewriting, reviewing or localizing App Store or Google Play listing text for an app — 紹介文, 説明文, アプリ名, サブタイトル, キーワード, プロモーションテキスト, 簡単な説明, リリース時のストア掲載文, ASO, 検索対策, 競合分析 — or planning, writing captions for, capturing or reviewing store screenshots (スクリーンショット, スクショの文言, キャッチコピー) — or when an app's listing gets few downloads and its copy needs improving.
 ---
 
 # アプリ紹介文とスクリーンショットの作成
@@ -12,13 +12,13 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 - **選んでもらうのは、説明文の最初の3行。** 続きは「さらに表示」を押した人しか読まないので、3行・120字以内で「何のアプリか・何が楽になるか」を伝える。
 - **先に目に入るのは、スクリーンショットの1〜3枚目。** 検索結果に並ぶので、大きな文字で「何のアプリか・何が楽になるか」を伝える。
 
-数字の根拠は [references/benchmarks.md](references/benchmarks.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)。
+数字の根拠は [references/benchmarks.md](references/benchmarks.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、検索対策と競合調査は [references/aso.md](references/aso.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)、名前とサブタイトルの見直し例は [examples/name-subtitle.md](examples/name-subtitle.md)。
 
 ## 手順
 
 1. **事実を集める。** 現在の掲載文、サポートページ、プライバシーポリシー、コードから、機能・価格・課金形態・広告の有無・アカウントの要否・データ保存先・対応機種を書き出す。確認できない事項は本文に入れず、「要確認」として依頼者に渡す。
-2. **狙う検索語を決める。** 候補を10〜20語出し、`keyword_check.py` で上位の強さと今の順位を調べる。評価が100件未満のアプリは、1語の激戦区より「賞味期限 管理」のような**2語の組み合わせ**を狙う。1語を名前、もう1語をサブタイトルに置けば、組み合わせで見つかる。
-3. **競合を読む。** 狙う語の上位を `fetch_listings.py` で取得し、自分にしかない使い勝手を1つ選ぶ。これが冒頭の材料になる。
+2. **狙う検索語を決める。** [references/aso.md](references/aso.md) を読む。`keyword_suggest.py` で**実際に使われている言い方**を集め（頭で考えた語だけで決めない）、`keyword_check.py` で上位の強さと今の順位を調べる。評価が100件未満のアプリは、1語の激戦区より「賞味期限管理」「買い物リスト お店別」のような細かい語を狙う。
+3. **競合を読む。** `competitor_report.py` で狙う語の上位を見て、共通する語・料金・星3以下の不満を書き出す。競合の不満のうち自分のアプリでは起きないものか、自分にしかない使い勝手を1つ選ぶ。これが冒頭の材料になる。
 4. **下の「掲載文の構成」の順に書く。** 出力は `examples/fridgekeeper.md` と同じ見出しのMarkdownにする。
 5. **スクリーンショットの案を作る。** 下の「スクリーンショット」の節に沿って、順番・見出し・補足・撮る画面を表にする。文章だけを頼まれた場合は省く。
 6. **検査する。** `python3 scripts/check_listing.py <ファイル>` でエラーを0にし、警告は1件ずつ直すか、残す理由を書く。
@@ -28,7 +28,7 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 
 | 欄 | 上限 | 書くこと |
 |---|---|---|
-| アプリ名 | 30字 | `固有名` + 区切り + `狙う検索語を2〜3個`。20字以上使い、大事な語ほど前に置く。固有名に検索語が入っていれば、先頭の固有名がそのまま効く |
+| アプリ名 | 30字 | `固有名` + 区切り + `狙う検索語を2〜3個`。20〜28字を目安に、大事な語ほど前に置く。検索される形のまま続けて書く（「賞味期限・食材管理」でなく「賞味期限管理・食材管理」）。固有名に検索語が入っていれば、先頭の固有名がそのまま効く |
 | サブタイトル | 30字 | 名前の語を繰り返さず、**名前の語と組み合わせて検索される語**（通知、共有、在庫、ウィジェットなど）を、動作か結果の分かる文にする。20字以上が目安。空欄だとカテゴリ名が表示され、枠が無駄になる |
 | キーワード | 100 | カンマ区切り・空白なし。名前とサブタイトルにある語は入れない |
 | プロモーションテキスト | 170字 | 説明文の上に出て、審査なしで差し替えられる。新機能・季節の用途・実績を書く |
@@ -75,6 +75,8 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 
 ## 条件で変えるところ
 
+- **登録数などに上限がある** → 無料の範囲と件数を「料金」に必ず書く。上限がないなら、それを書く（競合への不満で最も多い）。
+- **評価が30件未満** → 掲載文と一緒に、評価の依頼を出す場面と更新の予定も提案する。件数と更新は、文章より差が大きい（aso.md）。
 - **実績の数字がある** → 1行目か直後に置き、時点と出典を文末に注記する。
 - **実績がまだない** → 数字には触れず、機能の具体的な数（「1タップ」「3日前と当日」）で信頼を作る。
 - **「簡単」「シンプル」と書きたくなった** → 何が簡単かを動作で書く（「選んでタップするだけ」「撮るだけ」）。
@@ -103,8 +105,12 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 このスキルのフォルダで実行する。
 
 ```bash
+# 検索候補（実際に使われている言い方）を集める。search.itunes.apple.com への接続も必要
+python3 scripts/keyword_suggest.py 冷蔵庫 賞味期限
 # 検索語の強さと、自分のアプリの順位
 python3 scripts/keyword_check.py "賞味期限" "冷蔵庫 管理" --app <アプリID>
+# 競合の料金・更新回数・低評価レビュー
+python3 scripts/competitor_report.py search "賞味期限管理" --limit 8
 # 競合の掲載文を評価件数順に取得（名前・サブタイトル・全文）
 python3 scripts/fetch_listings.py search "賞味期限 管理" --limit 20
 # カテゴリの人気順（6023=フード/ドリンク 6007=仕事効率化 6012=ライフスタイル 6002=ユーティリティ）
@@ -115,4 +121,4 @@ python3 scripts/fetch_screenshots.py search "賞味期限" --limit 6 --out 一�
 python3 scripts/check_listing.py 原稿.md
 ```
 
-取得には `itunes.apple.com` と `apps.apple.com` への接続が必要。つながらないときは benchmarks.md の数字で進め、競合を直接確認していないことを伝える。取得した文と画像は分析用で、そのまま流用しない。
+取得には `itunes.apple.com` と `apps.apple.com` への接続が必要。続けて大量に取ると一時的に断られるので、1回に数十本までにする。つながらないときは benchmarks.md の数字で進め、競合を直接確認していないことを伝える。取得した文と画像は分析用で、そのまま流用しない。

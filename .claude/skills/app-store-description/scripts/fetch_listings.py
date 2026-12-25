@@ -11,6 +11,7 @@ import html
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -21,8 +22,16 @@ API = "https://itunes.apple.com"
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            # 短時間に取りすぎると429になる。指定された秒数だけ待ってから再試行する
+            if e.code != 429 or attempt == 3:
+                raise
+            wait = e.headers.get("Retry-After", "")
+            time.sleep((int(wait) if wait.isdigit() else 3) + 2 * attempt)
 
 
 def get_json(url):
