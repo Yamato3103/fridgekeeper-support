@@ -4,6 +4,7 @@
 使い方: python3 check_listing.py 原稿.md
 欄名: アプリ名 / サブタイトル / キーワード / プロモーションテキスト / 説明文
       タイトル(Google Play) / 簡単な説明(Google Play) / 詳しい説明(Google Play)
+「## スクリーンショット」の表（| 枚 | 見出し | 補足 | 撮る画面 |）があれば、それも調べる。
 上記以外の見出しは無視する。エラーがあれば終了コード1。
 """
 import re
@@ -30,6 +31,49 @@ def parse(text):
             fence = re.search(r"```[^\n]*\n(.*?)\n```", body, re.S)
             fields[name] = (fence.group(1) if fence else body).strip()
     return fields
+
+
+def parse_shots(text):
+    """スクリーンショット案の表を [(見出しの行のリスト, 補足)] にする。表がなければNone"""
+    m = re.search(r"(?ms)^## +スクリーンショット[ \t]*$(.*?)(?=^## |\Z)", text)
+    if not m:
+        return None
+    rows = []
+    for line in m.group(1).splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 3 and cells[0].isdigit():
+            rows.append(([x.strip() for x in re.split("[/／]", cells[1]) if x.strip()], cells[2]))
+    return rows
+
+
+def check_shots(shots):
+    errors, warns = [], []
+    if len(shots) > 10:
+        errors.append(f"スクリーンショット: {len(shots)}枚。上限は10枚です")
+    elif len(shots) < 5:
+        warns.append(f"スクリーンショット: {len(shots)}枚。5枚以上が目安です")
+    for n, (head, sub) in enumerate(shots, 1):
+        label, everything = f"スクリーンショット{n}枚目", "".join(head) + sub
+        if not head:
+            warns.append(f"{label}: 見出しがありません")
+        if len(head) > 2 or len("".join(head)) > 18:
+            warns.append(f"{label}: 見出しは2行・18字以内が目安です")
+        for x in head:
+            if len(x) > 11:
+                warns.append(f"{label}: 「{x}」は{len(x)}字。1行9字前後にすると文字を大きくできます")
+        if len(sub) > 24:
+            warns.append(f"{label}: 補足が{len(sub)}字。1行（24字以内）が目安です")
+        if PRICE.search(everything):
+            errors.append(f"{label}: 価格・宣伝の語「{PRICE.search(everything).group()}」は審査で止まることがあります")
+        if OTHER_OS.search(everything):
+            errors.append(f"{label}: 他のOS・ストアへの言及を外してください")
+        if RANK.search(everything):
+            warns.append(f"{label}: 「{RANK.search(everything).group()}」には調査元・時期・対象の注記が必要です")
+        if n == 1 and "アプリ" not in everything:
+            warns.append(f"{label}: 何のアプリか（〜アプリ）が書かれていません")
+        if n <= 3 and re.search("通知|お知らせ|リマインド", "".join(head)):
+            warns.append(f"{label}: 通知は4枚目以降が目安です")
+    return errors, warns
 
 
 def check(fields):
@@ -90,12 +134,19 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     with open(sys.argv[1], encoding="utf-8") as f:
-        fields = parse(f.read())
-    if not fields:
+        text = f.read()
+    fields, shots = parse(text), parse_shots(text)
+    if shots == []:
+        sys.exit("スクリーンショットの節に「| 1 | 見出し | 補足 | 撮る画面 |」の形の行がありません")
+    if not fields and not shots:
         sys.exit("検査できる欄がありません。「## 説明文」のような見出しを付けてください")
-    for name, text in fields.items():
-        print(f"{name}: {len(text)}/{LIMITS[name]}字")
+    for name, body in fields.items():
+        print(f"{name}: {len(body)}/{LIMITS[name]}字")
     errors, warns = check(fields)
+    if shots:
+        print(f"スクリーンショット: {len(shots)}枚")
+        e2, w2 = check_shots(shots)
+        errors, warns = errors + e2, warns + w2
     for e in errors:
         print("エラー:", e)
     for w in warns:

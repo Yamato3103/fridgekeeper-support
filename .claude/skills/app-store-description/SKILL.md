@@ -1,17 +1,18 @@
 ---
 name: app-store-description
-description: Use when writing, rewriting, reviewing or localizing App Store or Google Play listing text for an app — 紹介文, 説明文, アプリ名, サブタイトル, キーワード, プロモーションテキスト, 簡単な説明, リリース時のストア掲載文, ASO — or when an app's listing gets few downloads and its copy needs improving.
+description: Use when writing, rewriting, reviewing or localizing App Store or Google Play listing text for an app — 紹介文, 説明文, アプリ名, サブタイトル, キーワード, プロモーションテキスト, 簡単な説明, リリース時のストア掲載文, ASO — or planning, writing captions for, capturing or reviewing store screenshots (スクリーンショット, スクショの文言, キャッチコピー) — or when an app's listing gets few downloads and its copy needs improving.
 ---
 
-# アプリ紹介文の作成
+# アプリ紹介文とスクリーンショットの作成
 
 人気アプリの実際の掲載文約2万本（App Store日本・米国、Google Play）を、カテゴリと公開年を揃えて比べて得た型。
-核になる考え方は2つ。
+核になる考え方は3つ。
 
 - **見つけてもらうのは、名前とサブタイトル。** App Storeでは、説明文にだけ入れた語はほとんど検索に出ない。
 - **選んでもらうのは、説明文の最初の3行。** 続きは「さらに表示」を押した人しか読まないので、3行・120字以内で「何のアプリか・何が楽になるか」を伝える。
+- **先に目に入るのは、スクリーンショットの1〜3枚目。** 検索結果に並ぶので、大きな文字で「何のアプリか・何が楽になるか」を伝える。
 
-数字の根拠は [references/benchmarks.md](references/benchmarks.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)。
+数字の根拠は [references/benchmarks.md](references/benchmarks.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)。
 
 ## 手順
 
@@ -19,8 +20,9 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 2. **狙う検索語を決める。** 候補を10〜20語出し、`keyword_check.py` で上位の強さと今の順位を調べる。評価が100件未満のアプリは、1語の激戦区より「賞味期限 管理」のような**2語の組み合わせ**を狙う。1語を名前、もう1語をサブタイトルに置けば、組み合わせで見つかる。
 3. **競合を読む。** 狙う語の上位を `fetch_listings.py` で取得し、自分にしかない使い勝手を1つ選ぶ。これが冒頭の材料になる。
 4. **下の「掲載文の構成」の順に書く。** 出力は `examples/fridgekeeper.md` と同じ見出しのMarkdownにする。
-5. **検査する。** `python3 scripts/check_listing.py <ファイル>` でエラーを0にし、警告は1件ずつ直すか、残す理由を書く。
-6. **渡す。** 完成文に、要確認の一覧と、変えた理由（既存文がある場合）を添える。
+5. **スクリーンショットの案を作る。** 下の「スクリーンショット」の節に沿って、順番・見出し・補足・撮る画面を表にする。文章だけを頼まれた場合は省く。
+6. **検査する。** `python3 scripts/check_listing.py <ファイル>` でエラーを0にし、警告は1件ずつ直すか、残す理由を書く。
+7. **渡す。** 完成文に、要確認の一覧と、変えた理由（既存文がある場合）を添える。
 
 ## 掲載文の構成（App Store）
 
@@ -47,6 +49,28 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 6. **料金**: 無料でできる範囲 → 有料で増えること → 買い切りか月額か。自動更新がある場合は期間・価格・解約方法も書く。
 7. **必要な許可・注意**: 位置情報、通知、iCloudなど。
 8. **問い合わせ先とURL**: 規約、プライバシーポリシー。
+
+## スクリーンショット
+
+作る前に [references/screenshots.md](references/screenshots.md) を読む。要点は次のとおり。
+
+- **5枚以上、できれば7枚。** 1枚に1つのことだけ書き、全枚に見出しを付ける。画面をそのまま載せるだけの枚は作らない。
+- **1枚目**は「種別（〜アプリ）と名前を小さく＋一番の結果を大きく＋中心の画面」。実績があれば添える。
+- **見出し**は1行9字前後・2行まで。文字は画像幅の9〜11%（幅1320pxなら120〜145px）。下に補足を1行。
+- **順番**は、一番の結果 → よく使う操作 → 自分だけの強み → 通知 → ウィジェット → 共有 → その他。通知は先頭3枚の売りにしない。
+- **撮る画面**は、撮影用データで6割以上を埋め、見出しに書いたことが画面の中でも起きている状態にする（通知の枚ならスイッチがオン）。
+- 有料機能の枚には「有料」のラベルを付ける。金額は書かない。
+- 既存の画像を直すときは、画像を実際に開いて見てから、枚ごとに「残す・直す・足す」を書く。
+
+案は次の表にする（検査スクリプトが読む形）。見出しの `/` は改行。
+
+```
+## スクリーンショット
+
+| 枚 | 見出し | 補足 | 撮る画面 |
+|---|---|---|---|
+| 1 | 冷蔵庫の中身を / 期限の近い順に | 冷蔵庫管理アプリ 冷蔵庫キーパー | 食材一覧。7品、期限切れ1・今日まで1 |
+```
 
 ## 条件で変えるところ
 
@@ -84,8 +108,10 @@ python3 scripts/keyword_check.py "賞味期限" "冷蔵庫 管理" --app <アプ
 python3 scripts/fetch_listings.py search "賞味期限 管理" --limit 20
 # カテゴリの人気順（6023=フード/ドリンク 6007=仕事効率化 6012=ライフスタイル 6002=ユーティリティ）
 python3 scripts/fetch_listings.py chart 6023 --limit 30
-# 字数・重複・禁止表現の検査
+# 競合のスクリーンショットを一覧画像にする（Pillowが必要。画像の配信元 *.mzstatic.com への接続も使う）
+python3 scripts/fetch_screenshots.py search "賞味期限" --limit 6 --out 一覧.png
+# 字数・重複・禁止表現と、スクリーンショット案の検査
 python3 scripts/check_listing.py 原稿.md
 ```
 
-取得には `itunes.apple.com` と `apps.apple.com` への接続が必要。つながらないときは benchmarks.md の数字で進め、競合を直接確認していないことを伝える。取得した文は分析用で、文章をそのまま流用しない。
+取得には `itunes.apple.com` と `apps.apple.com` への接続が必要。つながらないときは benchmarks.md の数字で進め、競合を直接確認していないことを伝える。取得した文と画像は分析用で、そのまま流用しない。
