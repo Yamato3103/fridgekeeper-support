@@ -1,7 +1,7 @@
 {
   "app_id": 6792308089,
   "name": "冷蔵庫キーパー 賞味期限管理・食材管理・買い忘れ防止",
-  "subtitle": "食品・調味料の在庫を切れる前に通知、買い物リストは家族と共有",
+  "subtitle": "切れる3日前に通知。調味料の在庫も、買い物リストの共有も",
   "icon": "icon.png",
   "rating": 5.0,
   "rating_count": 3,
@@ -17,13 +17,13 @@
   "shots": [
     {"title": "冷蔵庫の中身を/期限の近い順に", "strong": "期限の近い順", "label": "冷蔵庫管理アプリ 冷蔵庫キーパー", "screen": "screens/01.png"},
     {"title": "切れた食材は/選んでリストへ", "strong": "選んで", "note": "勝手には追加しません", "screen": "screens/02.png"},
-    {"title": "買い物リストを/家族と共有", "strong": "家族と共有", "badge": "有料機能（買い切り）", "screen": "screens/03.png"},
-    {"title": "切れる3日前と/当日にお知らせ", "strong": "3日前", "note": "朝9時に届きます", "screen": "screens/04.png",
+    {"title": "切れる3日前と/当日にお知らせ", "strong": "3日前", "note": "朝9時に届きます", "screen": "screens/03.png",
      "zoom": {"box": [0.025, 0.318, 0.975, 0.507], "width": 0.9},
      "colors": {"background": ["#12305C", "#2F6299"], "text": "#FFFFFF", "note": "#D5E4F5", "accent": "#FFD66B"}},
-    {"title": "開かなくても/期限をチェック", "strong": "期限をチェック", "note": "ホーム画面のウィジェット", "screen": "screens/05.png"},
-    {"title": "醤油もスパイスも/タップだけ", "strong": "タップだけ", "note": "切らしたら買い物リストへ", "screen": "screens/06.png"},
-    {"title": "お店に着いたら/リストをお知らせ", "strong": "お知らせ", "note": "買い忘れを防ぎます", "screen": "screens/07.png",
-     "zoom": {"box": [0.025, 0.318, 0.975, 0.436], "width": 0.9}}
+    {"title": "開かなくても/期限をチェック", "strong": "期限をチェック", "note": "ホーム画面のウィジェット", "screen": "screens/04.png"},
+    {"title": "醤油もスパイスも/タップだけ", "strong": "タップだけ", "note": "切らしたら買い物リストへ", "screen": "screens/05.png"},
+    {"title": "お店に着いたら/リストをお知らせ", "strong": "お知らせ", "note": "買い物の前に確認できます", "screen": "screens/06.png",
+     "zoom": {"box": [0.025, 0.318, 0.975, 0.436], "width": 0.9}},
+    {"title": "買い物リストを/家族と共有", "strong": "家族と共有", "badge": "有料機能（買い切り）", "screen": "screens/07.png"}
   ]
 }

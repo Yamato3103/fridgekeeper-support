@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """ストア掲載文の検査。Markdownの「## 欄名」ごとに字数と表現を調べる。
 
-使い方: python3 check_listing.py 原稿.md
+使い方: python3 check_listing.py 原稿.md           # 完成原稿。必要な欄の抜けも調べる
+        python3 check_listing.py 原稿.md --partial # 一部の欄だけを直したとき
 欄名: アプリ名 / サブタイトル / キーワード / プロモーションテキスト / 説明文
       タイトル(Google Play) / 簡単な説明(Google Play) / 詳しい説明(Google Play)
 「## スクリーンショット」の表（| 枚 | 見出し | 補足 | 撮る画面 |）があれば、それも調べる。
-上記以外の見出しは無視する。エラーがあれば終了コード1。
+Google Play用は「## スクリーンショット（Google Play）」。
+エラー=提出要件や記載の抜け、警告=確認が必要なことと編集の目安。エラーがあれば終了コード1。
+存在しない機能や、料金の間違いは検出できない。必ず目で照合する。
 """
 import re
 import sys
@@ -16,10 +19,35 @@ LIMITS = {
     "タイトル(Google Play)": 30, "簡単な説明(Google Play)": 80,
     "詳しい説明(Google Play)": 4000,
 }
+# 欄名の書き間違いとして知らせるもの
+SIMILAR = {"名前": "アプリ名", "タイトル": "タイトル(Google Play)", "紹介文": "説明文", "説明": "説明文", "詳しい説明": "詳しい説明(Google Play)",
+           "簡単な説明": "簡単な説明(Google Play)", "プロモーション文": "プロモーションテキスト", "プロモーション": "プロモーションテキスト",
+           "スクショ": "スクリーンショット"}
+REQUIRED = [("アプリ名", "サブタイトル", "キーワード", "説明文"),
+            ("タイトル(Google Play)", "簡単な説明(Google Play)", "詳しい説明(Google Play)")]
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u2604\u2614\u2615\u2705\u274C\u2728\u2B50\uFE0F]")
 OTHER_OS = re.compile(r"android|アンドロイド|google\s*play", re.I)
 PRICE = re.compile(r"[¥￥]\s*\d|\d+\s*円|無料|セール|割引")
 RANK = re.compile(r"No\.?\s?1|#1|ナンバーワン|[第]?1位|日本一|世界一|最高の|最強", re.I)
+
+
+def heads(text):
+    return [h.strip().replace("（", "(").replace("）", ")") for h in re.findall(r"(?m)^## +(.+)$", text)]
+
+
+def check_structure(text, fields, partial):
+    """見出しの重複・書き間違い・欄の抜け"""
+    errors, names = [], heads(text)
+    for n in dict.fromkeys(names):
+        if names.count(n) > 1 and (n in LIMITS or n.startswith("スクリーンショット")):
+            errors.append(f"{n}: 見出しが{names.count(n)}回あります。1つにまとめてください")
+        if n in SIMILAR and SIMILAR[n] not in fields:
+            errors.append(f"見出し「{n}」は検査されません。「{SIMILAR[n]}」にしてください")
+    if not partial:
+        for group in REQUIRED:
+            if any(k in fields for k in group):
+                errors += [f"{k}: 欄がありません（一部だけの検査なら --partial）" for k in group if k not in fields]
+    return errors
 
 
 def parse(text):
@@ -33,28 +61,34 @@ def parse(text):
     return fields
 
 
-def parse_shots(text):
-    """スクリーンショット案の表を [(見出しの行のリスト, 補足)] にする。表がなければNone"""
-    m = re.search(r"(?ms)^## +スクリーンショット[ \t]*$(.*?)(?=^## |\Z)", text)
+def parse_shots(text, play=False):
+    """スクリーンショット案の表を [(見出しの行のリスト, 補足, 撮る画面)] にする。表がなければNone"""
+    suffix = r"[ \t]*[（(]Google Play[）)]" if play else ""
+    m = re.search(rf"(?ms)^## +スクリーンショット{suffix}[ \t]*$(.*?)(?=^## |\Z)", text)
     if not m:
         return None
     rows = []
     for line in m.group(1).splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) >= 3 and cells[0].isdigit():
-            rows.append(([x.strip() for x in re.split("[/／]", cells[1]) if x.strip()], cells[2]))
+            rows.append(([x.strip() for x in re.split("[/／]", cells[1]) if x.strip()], cells[2], cells[3] if len(cells) > 3 else ""))
     return rows
 
 
-def check_shots(shots):
-    errors, warns = [], []
-    if len(shots) > 10:
-        errors.append(f"スクリーンショット: {len(shots)}枚。上限は10枚です")
-    elif len(shots) < 5:
-        warns.append(f"スクリーンショット: {len(shots)}枚。5枚以上が目安です")
-    for n, (head, sub) in enumerate(shots, 1):
-        label, everything = f"スクリーンショット{n}枚目", "".join(head) + sub
-        if not head:
+def check_shots(shots, play=False):
+    errors, warns, title = [], [], "スクリーンショット(Google Play)" if play else "スクリーンショット"
+    limit = 8 if play else 10
+    if len(shots) > limit:
+        errors.append(f"{title}: {len(shots)}枚。上限は{limit}枚です")
+    elif play and len(shots) < 2:
+        errors.append(f"{title}: {len(shots)}枚。2枚以上必要です")
+    elif len(shots) < (4 if play else 5):
+        warns.append(f"{title}: {len(shots)}枚。{4 if play else 5}枚以上が目安です")
+    for n, (head, sub, screen) in enumerate(shots, 1):
+        label, everything = f"{title}{n}枚目", "".join(head) + sub
+        if not screen:
+            errors.append(f"{label}: 「撮る画面」がありません")
+        if not head and not play:
             warns.append(f"{label}: 見出しがありません")
         if len(head) > 2 or len("".join(head)) > 18:
             warns.append(f"{label}: 見出しは2行・18字以内が目安です")
@@ -65,18 +99,16 @@ def check_shots(shots):
             warns.append(f"{label}: 補足が{len(sub)}字。1行（24字以内）が目安です")
         if PRICE.search(everything):
             errors.append(f"{label}: 価格・宣伝の語「{PRICE.search(everything).group()}」は審査で止まることがあります")
-        if OTHER_OS.search(everything):
+        if not play and OTHER_OS.search(everything):
             errors.append(f"{label}: 他のOS・ストアへの言及を外してください")
         if RANK.search(everything):
-            warns.append(f"{label}: 「{RANK.search(everything).group()}」には調査元・時期・対象の注記が必要です")
-        if n == 1 and "アプリ" not in everything:
+            (errors if play else warns).append(f"{label}: 「{RANK.search(everything).group()}」" + ("は使えません" if play else "には調査元・時期・対象の注記が必要です"))
+        if not play and n == 1 and "アプリ" not in everything:
             warns.append(f"{label}: 何のアプリか（〜アプリ）が書かれていません")
-        if n <= 3 and re.search("通知|お知らせ|リマインド", "".join(head)):
-            warns.append(f"{label}: 通知は4枚目以降が目安です")
     return errors, warns
 
 
-def check(fields):
+def check(fields, notes):
     errors, warns = [], []
     for name, text in fields.items():
         play, desc = "Google Play" in name, name in ("説明文", "詳しい説明(Google Play)")
@@ -87,10 +119,16 @@ def check(fields):
             errors.append(f"{name}: {len(text)}字。上限{LIMITS[name]}字を超えています")
         if name in ("アプリ名", "サブタイトル", "タイトル(Google Play)") and PRICE.search(text):
             errors.append(f"{name}: 価格・宣伝の語「{PRICE.search(text).group()}」は審査で止まることがあります")
-        if name == "タイトル(Google Play)" and (RANK.search(text) or EMOJI.search(text)):
-            errors.append(f"{name}: 順位の表現と絵文字は使えません")
+        if play and RANK.search(text):
+            errors.append(f"{name}: 順位の表現「{RANK.search(text).group()}」は使えません")
         elif RANK.search(text):
             warns.append(f"{name}: 「{RANK.search(text).group()}」には調査元・時期・対象の注記が必要です")
+        if play and EMOJI.search(text):
+            (errors if name == "タイトル(Google Play)" else warns).append(f"{name}: 絵文字「{EMOJI.search(text).group()}」を外してください")
+        if name == "簡単な説明(Google Play)" and re.search(r"割引|セール|\d+\s*円|[¥￥]\s*\d|受賞|ダウンロード(突破|達成)|人気", text):
+            errors.append(f"{name}: 価格・受賞・人気などの宣伝は書けません")
+        if re.search("絶対に|必ず|確実に|完全に|必要(が|は)?なくなる|いらなくなる", text):
+            warns.append(f"{name}: 「{re.search('絶対に|必ず|確実に|完全に|必要(が|は)?なくなる|いらなくなる', text).group()}」は結果の保証に読めます。機能の事実に置き換えられないか確認してください")
         if not play:
             if EMOJI.search(text):
                 errors.append(f"{name}: 絵文字「{EMOJI.search(text).group()}」を外してください")
@@ -113,7 +151,10 @@ def check(fields):
     if "キーワード" in fields:
         raw = fields["キーワード"]
         if re.search(r",\s|\s,|、", raw):
-            errors.append("キーワード: 半角カンマだけで区切り、空白を入れないでください")
+            errors.append("キーワード: 半角カンマだけで区切り、カンマの前後に空白を入れないでください")
+        if len(raw) <= 100 < (size := len(raw.encode())):
+            fit = raw.encode()[:101].decode(errors="ignore").rpartition(",")[0]
+            notes.append(f"キーワード: {len(raw)}字・{size}バイト。公式の説明が100字と100バイトで食い違うため、入力欄に最後まで入るか確認してください。100バイトに収まるのは「{fit}」まで")
         words = [w.strip() for w in re.split("[,、]", raw) if w.strip()]
         used = fields.get("アプリ名", "") + "\n" + fields.get("サブタイトル", "")
         for w in words:
@@ -131,27 +172,31 @@ def check(fields):
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = [a for a in sys.argv[1:] if a != "--partial"]
+    if len(args) != 1:
         sys.exit(__doc__)
-    with open(sys.argv[1], encoding="utf-8") as f:
+    with open(args[0], encoding="utf-8") as f:
         text = f.read()
-    fields, shots = parse(text), parse_shots(text)
-    if shots == []:
+    fields, tables = parse(text), {p: parse_shots(text, p) for p in (False, True)}
+    if [] in tables.values():
         sys.exit("スクリーンショットの節に「| 1 | 見出し | 補足 | 撮る画面 |」の形の行がありません")
-    if not fields and not shots:
+    errors, warns, notes = check_structure(text, fields, "--partial" in sys.argv), [], []
+    if not fields and not any(tables.values()) and not errors:
         sys.exit("検査できる欄がありません。「## 説明文」のような見出しを付けてください")
     for name, body in fields.items():
         print(f"{name}: {len(body)}/{LIMITS[name]}字")
-    errors, warns = check(fields)
-    if shots:
-        print(f"スクリーンショット: {len(shots)}枚")
-        e2, w2 = check_shots(shots)
-        errors, warns = errors + e2, warns + w2
-    for e in errors:
-        print("エラー:", e)
-    for w in warns:
-        print("警告:", w)
-    print(f"エラー{len(errors)}件 / 警告{len(warns)}件")
+    e, w = check(fields, notes)
+    errors, warns = errors + e, warns + w
+    for play, shots in tables.items():
+        if shots:
+            print(f"スクリーンショット{'(Google Play)' if play else ''}: {len(shots)}枚")
+            e, w = check_shots(shots, play)
+            errors, warns = errors + e, warns + w
+    for label, items in (("エラー", errors), ("警告", warns), ("確認", notes)):
+        for x in items:
+            print(f"{label}: {x}")
+    print(f"エラー{len(errors)}件 / 警告{len(warns)}件 / 入力時の確認{len(notes)}件")
+    print("機能・料金・許可が事実どおりかは検査していません。目で照合してください。")
     sys.exit(1 if errors else 0)
 
 
