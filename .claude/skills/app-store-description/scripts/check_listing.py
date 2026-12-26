@@ -125,8 +125,12 @@ def check(fields, notes):
             warns.append(f"{name}: 「{RANK.search(text).group()}」には調査元・時期・対象の注記が必要です")
         if play and EMOJI.search(text):
             (errors if name == "タイトル(Google Play)" else warns).append(f"{name}: 絵文字「{EMOJI.search(text).group()}」を外してください")
-        if name == "簡単な説明(Google Play)" and re.search(r"割引|セール|\d+\s*円|[¥￥]\s*\d|受賞|ダウンロード(突破|達成)|人気", text):
-            errors.append(f"{name}: 価格・受賞・人気などの宣伝は書けません")
+        promo = r"割引|セール|\d+\s*[%％]\s*(オフ|OFF)|期間限定|受賞" + ("" if desc else r"|\d+\s*円|[¥￥]\s*\d|ダウンロード(突破|達成)|人気|広告(なし|ゼロ)")
+        if play and (m := re.search(promo, text, re.I)):
+            errors.append(f"{name}: 宣伝の語「{m.group()}」は規約違反になることがあります")
+        half = {"タイトル(Google Play)": 15, "簡単な説明(Google Play)": 40}.get(name)
+        if half and LIMITS[name] >= len(text) > half:
+            notes.append(f"{name}: {len(text)}字。公式ページに全角{half}字という記載もあるため、入力欄に入るか確認してください")
         if re.search("絶対に|必ず|確実に|完全に|必要(が|は)?なくなる|いらなくなる", text):
             warns.append(f"{name}: 「{re.search('絶対に|必ず|確実に|完全に|必要(が|は)?なくなる|いらなくなる', text).group()}」は結果の保証に読めます。機能の事実に置き換えられないか確認してください")
         if not play:
