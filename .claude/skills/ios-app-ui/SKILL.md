@@ -59,3 +59,5 @@ description: Use when designing, building, reviewing or improving the in-app scr
 - 依頼されていない全面的な作り替え。まず小さく直す案を出す。
 
 出典と、未確認の資料は [references/sources.md](references/sources.md)。
+
+審査、期限、手数料、法律、通知や評価のお願いの設計、品質は `ios-app-ops` を使う。
