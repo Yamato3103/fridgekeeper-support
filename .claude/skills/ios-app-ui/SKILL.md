@@ -53,6 +53,8 @@ description: Use when designing, building, reviewing or improving the in-app scr
 - [ ] 広告が操作の途中に割り込まず、ボタンの隣にない。通知音やタイマーの終了を妨げない
 - [ ] 有料機能は押す前に分かる
 - [ ] 長い名前、大量の件数、横幅の狭い機種で崩れない
+- [ ] 使っている途中で画面の大きさが変わっても崩れず、入力中の内容が残る（iPhone Duo、ミラーリング。guidelines.md の10）
+- [ ] 機能の名前は、仕組みでなく得られることで書いてある（同11）
 
 ## やらないこと
 

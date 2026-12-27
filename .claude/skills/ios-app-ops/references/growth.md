@@ -43,3 +43,5 @@
 
 - 大きな更新や新作は、App Store Connectの「おすすめ候補の推薦」で知らせる。最低2週間前、広く狙うなら最大3か月前（[公式](https://developer.apple.com/app-store/getting-featured/)）。個人でも出せる。
 - 検索での見つけやすさは `app-store-description` の aso を使う。
+- **Siriから使えるようにする**（まだ試作段階）。2026年11月から、どのアプリもApp Intentsで内容と操作をSiri AIに渡せる開発者向けの試用版が出ている。日本語も対応言語に入る（[公式](https://developer.apple.com/news/?id=gdk2umrf)）。「牛乳を買い物リストに足して」のような、声で頼みたい操作が1つあるアプリから。見つけてもらえる効果はまだ分からない。
+- **アプリを作り直して別のアプリにするとき**は、App Replacement（iOS 27.2以降）で、利用者のデータとホーム画面の位置を新しい方へ移せる。同じ開発者・同じ目的のアプリに限り、Appleへの申請が要る（[公式](https://developer.apple.com/news/migrate-users-with-app-replacement)）。

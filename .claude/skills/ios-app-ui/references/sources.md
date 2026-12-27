@@ -12,6 +12,8 @@
 
 **ボタンの配置（buttons.md）**: Apple の [Designing for iOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios)、[Gestures](https://developer.apple.com/design/human-interface-guidelines/gestures)、[Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus)、[Action sheets](https://developer.apple.com/design/human-interface-guidelines/action-sheets)。[持ち方の観察](https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php)と[押す正確さ](https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php)（Hoober）、[親指と的の大きさ](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/parhi-mobileHCI06.pdf)（Parhi他）、[スワイプとボタン](https://dl.gi.de/bitstreams/1a53ea36-d39c-40d1-a8dc-f274d443e23b/download)（Heuwing他）、[印と言葉](https://www.cs.ubc.ca/~joanna/papers/BIT2009_Leung_McGrenere_Graf.pdf)（Leung他）、[丸い「＋」](https://stevejones.io/img/projects/honors-thesis/SteveJones-Honors-Thesis.pdf)（卒業論文）、NN/g の各記事（本文中にリンク）。[高齢者の的の大きさ](https://mural.maynoothuniversity.ie/6045/1/PS-Target-Spacing.pdf)（Leitão・Silva）、[パーキンソン病の人の操作](https://mural.maynoothuniversity.ie/6621/1/PAS_user%20interface%202015.pdf)（Nunes他）。論文は要点の抜き読み
 
+**iOS 27・iPhone Duo・名前・検索（guidelines.md の10〜13、patterns.md のウィジェット）**: WWDC26の講座の文字起こし（[名前](https://developer.apple.com/videos/play/wwdc2026/290/)、[検索](https://developer.apple.com/videos/play/wwdc2026/292/)、[設計の原則](https://developer.apple.com/videos/play/wwdc2026/250/)、[個性](https://developer.apple.com/videos/play/wwdc2026/251/)、[UIKit](https://developer.apple.com/videos/play/wwdc2026/278/)、[ウィジェット](https://developer.apple.com/videos/play/wwdc2026/277/)）と、[iPhone Duoの準備](https://developer.apple.com/iphone-duo/prepare/)、[その指針](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)。どれもAppleの考え方の説明で、効果を測った資料ではない
+
 ## 概要だけ読んだもの
 - [838人の調査](https://arxiv.org/abs/2502.11069): 使いやすさの要素のうち「効率」が特に重要と答えられた（本人の回答で、実際の行動ではない）
 - [第一印象の実験](https://research.google/pubs/pub38315/): Webの画面119枚。複雑さが低く、その種類らしい見た目ほど好まれ、50ミリ秒以内に影響が出た（アプリではない）
@@ -22,6 +24,8 @@
 - [Androidアプリの問題と評価の関係](https://ics.uci.edu/~iftekha/publication/accessibility-issues-in-android-apps-state-of-affairs-sentiments-and-ways-forward)
 
 ## 確かめられなかったこと
+- 半透明な見た目の読みやすさを、参加者を集めて測った信頼できる実験（2026年12月に探したが、専門家の評価と小さな調査だけだった）
+- iPhone Duoのような折りたたみ端末での、押しやすさの査読付きの実験
 - 画面の変更で、App Storeの評価やダウンロードがどれだけ変わるか
 - 右下の「＋」が他の場所より優れているという十分な規模の実験（各20人の卒業論文だけ見つかった）
 - Material Designの本文（通信の制限で未取得。Androidの48dpは[Android公式の指針](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility)で確認）

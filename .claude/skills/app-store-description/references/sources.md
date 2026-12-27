@@ -23,10 +23,16 @@
 | 特集 | https://developer.apple.com/app-store/getting-featured/ |
 | ストアごとの対応言語 | https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/ |
 | Appleの検索順位の論文 | https://arxiv.org/abs/2602.23234 |
+| スクリーンショットの審査の説明 | https://developer.apple.com/help/app-review/guideline-reference/2-3-3-screenshots |
+| まねと見なされる例の説明 | https://developer.apple.com/help/app-review/guideline-reference/4-1-prevent-copycat-rejection |
 | Google Playの順位の考え方 | https://support.google.com/googleplay/android-developer/answer/9958766?hl=ja |
 | Google Playの検索対策 | https://support.google.com/googleplay/android-developer/answer/4448378?hl=ja |
 | Google Playの掲載情報の指針 | https://support.google.com/googleplay/android-developer/answer/13393723?hl=ja |
 | Google Playの新機能 | https://android-developers.googleblog.com/ と https://google.play/the-latest/ |
+
+## 検索の実測（方法と生データを公開。計測ツールの販売元）
+
+ASO Gauge: [検索が読む欄](https://asogauge.com/app-store-search-fields/)、[名前](https://asogauge.com/app-name-study/)、[評価](https://asogauge.com/app-store-ratings-ranking/)、[俗説の検証](https://asogauge.com/aso-myths/)（いずれも2026年12月、本文を確認）。検索の仕組みは予告なく変わるので、計測日を添えて使う。
 
 ## コピーの書き方
 
