@@ -5,8 +5,8 @@
 ## 結論
 
 - **いつ**: 主な用事を**やり終えて、手が止まった時**。起動直後、初回の案内中、作業の途中では出さない。
-- **初回**: 使い始めた日とは別の日で、主な用事を**3回**終えた時から（週1回ほどしか使わないアプリは2回）。【目安】
-- **間隔**: 前回から**120日以上**、同じ版では1回だけ、年に最大3回。【目安】公式の下限は「1〜2週間」だが、しつこいという低評価が実際にあるので長く取る。
+- **初回**: 主な用事を、**別々の3日で**終えた時から（週1回ほどしか使わないアプリは2日）。【目安】
+- **間隔**: 前回から**125日以上**（1年に最大3回に収まる）、同じ版では1回だけ、前回の後にさらに3日成功してから。【目安】公式は「1〜2週間以上空けることを検討」と勧めているだけだが、しつこいという低評価が実際にあるので長く取る。
 - **方法**: iOSの標準画面だけ。自作の「星をください」画面は使わない。
 - **最適な回数や日数を示す、App Storeでの厳密な実験は見つからなかった。** 上の数字は公式の例と事例から決めた出発点で、自分のアプリで比べて直す。
 
@@ -19,7 +19,7 @@
 | 報酬付き、選別した（filtered）、偽の評価で操作しない。登録の取り消しもありうる | 同 3 |
 | 表示は365日で最大3回。評価済みの人には、新しい版で、かつ前の評価から365日を過ぎた時だけ | [StoreKit](https://developer.apple.com/documentation/storekit/requestreviewaction) |
 | 起動直後に出さない。ボタンを押した結果として呼ばない（出ないことがあるため） | [出し方の説明](https://developer.apple.com/documentation/storekit/requesting-app-store-reviews) |
-| 初回起動や案内中は避ける。間隔は少なくとも1〜2週間空け、さらに使ってもらってから | [HIG](https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews) |
+| 初回起動や案内中は避ける。1〜2週間以上空けることを検討し、さらに使ってもらってから | [HIG](https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews) |
 
 - 利用者は、端末の設定で全アプリの依頼を止められる。**呼んでも出たかどうか、評価されたかはアプリから分からない。**
 - Appleの見本コードの条件は「一連の作業を4回完了」「この版でまだ頼んでいない」「完了画面で2秒待つ」。4回は任意の数だと書かれている。
@@ -58,63 +58,61 @@
 
 すべて満たした時だけ呼ぶ。
 
-1. 使い始めた日と別の日
-2. 主な用事を3回以上終えた（同じ日に続けた分は1回と数えると、試しただけの人を除ける）
-3. 前回呼んでから120日以上、かつこの版で未実施
+1. 主な用事を終えた日が3日ある（同じ日は何回でも1日と数える。試しただけの人を除ける）
+2. 2回目以降は、前回の依頼の**後に**あらためて3日
+3. 前回呼んでから125日以上、かつこの版で未実施
 4. 今日、エラー、購入の失敗、復元、課金画面の表示がない
 5. 完了が画面に出て2秒たち、その間に次の操作をしていない
 
 4は**時期をずらす**ためのもので、不満のある人を永久に除く条件にはしない。満足度を聞いて振り分けない。
 
-**数字は変えられるようにする。** 28日たってもほとんど呼ばれないなら、3回→2回へ緩める。
+28日たってもほとんど呼ばれないなら、3日→2日へ緩める。
 
 ```swift
 import SwiftUI
 import StoreKit
 
 struct ReviewGate {
+    var neededDays = 3
+    var intervalDays = 125
     let store = UserDefaults.standard
     let calendar = Calendar.current
 
-    /// 主な用事を終えた時に呼ぶ。1日1回だけ数える。
+    /// 保存や完了が確定した処理の中で呼ぶ（画面を表示した時ではない）。
     func recordSuccess(now: Date = .now) {
-        if store.object(forKey: "review.firstDay") == nil {
-            store.set(now, forKey: "review.firstDay")
-        }
         if let last = store.object(forKey: "review.lastSuccess") as? Date,
            calendar.isDate(last, inSameDayAs: now) { return }
         store.set(now, forKey: "review.lastSuccess")
         store.set(store.integer(forKey: "review.successDays") + 1, forKey: "review.successDays")
     }
 
-    func canAsk(version: String, hadTroubleToday: Bool, now: Date = .now) -> Bool {
-        guard !hadTroubleToday,
-              store.integer(forKey: "review.successDays") >= 3,
-              let first = store.object(forKey: "review.firstDay") as? Date,
-              !calendar.isDate(first, inSameDayAs: now),
+    func canAsk(version: String, now: Date = .now) -> Bool {
+        guard store.integer(forKey: "review.successDays") >= neededDays,
               store.string(forKey: "review.lastVersion") != version else { return false }
         guard let last = store.object(forKey: "review.lastAsk") as? Date else { return true }
-        return (calendar.dateComponents([.day], from: last, to: now).day ?? 0) >= 120
+        return (calendar.dateComponents([.day], from: last, to: now).day ?? 0) >= intervalDays
     }
 
     func markAsked(version: String, now: Date = .now) {
         store.set(now, forKey: "review.lastAsk")
         store.set(version, forKey: "review.lastVersion")
+        store.set(0, forKey: "review.successDays") // 次は、あらためて成功を数える
     }
 }
 
 struct FinishedView: View {
     @Environment(\.requestReview) private var requestReview
     let version: String
-    let hadTroubleToday: Bool
+    /// 今もこの画面で手が止まっていて、今日は不具合も課金画面もないか。最新の状態を返す。
+    let isCalm: @MainActor () -> Bool
     private let gate = ReviewGate()
 
     var body: some View {
         Text("完了しました")
             .task {
-                gate.recordSuccess()
-                guard gate.canAsk(version: version, hadTroubleToday: hadTroubleToday) else { return }
+                guard isCalm(), gate.canAsk(version: version) else { return }
                 do { try await Task.sleep(for: .seconds(2)) } catch { return } // 画面を離れたら中止
+                guard isCalm(), gate.canAsk(version: version) else { return } // 待った後にもう一度
                 requestReview()
                 gate.markAsked(version: version)
             }
@@ -122,7 +120,7 @@ struct FinishedView: View {
 }
 ```
 
-iOS 16以降用。**このコードはまだビルドしていない見本**なので、入れる前にXcodeで確かめる。画面にとどまったまま次の操作を始めた時の中止は、各アプリで足す。既に使っている人は、更新後の最初の成功から数え始める。
+iOS 16以降用。書き直す前の版はMacで型チェックを通ったが、**この版の型チェックと動作は未確認**。入れる前にXcodeで確かめる。`isCalm` の中身は各アプリで書く。依頼を出す画面は1か所に絞る。既に使っている人は、更新後の最初の成功から数え始める。
 
 ## いつでも書ける入口も置く
 
@@ -132,7 +130,7 @@ iOS 16以降用。**このコードはまだビルドしていない見本**な�
 
 画面の画像とストアの説明から考えた案。コードは未確認。
 
-| アプリ | 数える「成功」 | 出す場面 | 出さない場面 |
+| アプリ | 数える「成功」（1日1回） | 出す場面 | 出さない場面 |
 |---|---|---|---|
 | 冷蔵庫キーパー | 期限のある食材を使い切った日 | 一覧に戻って落ち着いた時 | 登録の途中、期限切れを捨てた時、買い物中 |
 | カイモノート | リストを最後まで終えた日 | リストを片付けた後 | 全部にチェックが付いた瞬間（まだレジ前）、共有の設定中 |
@@ -141,11 +139,11 @@ iOS 16以降用。**このコードはまだビルドしていない見本**な�
 | One Step | 集中を1回終えて記録した日 | 記録の画面で手が止まった時 | 集中・休憩の計測中、試験の前日と当日 |
 | 次これ | ルーティンを最後まで終えた日 | 完了のまとめ画面 | 実行中、途中で終了した時。朝の支度中は急いでいるので、画面にとどまった時だけ |
 
-週1回しか成功しないアプリ（スポットキーパーなど）は2回から始める。
+週1回ほどしか成功しないアプリ（スポットキーパーなど）は2日から始める。
 
 ## 確かめ方
 
 - 開発中は必ず表示される。**TestFlightでは何も出ない**ので、不具合と間違えない。
-- 日付と版を変えて、初日、2回目、3回目、119日後、120日後、同じ版、エラーの日を試す。
+- 日付と版を変えて、1日目、2日目、3日目、同じ日に3回、124日後、125日後、同じ版、エラーの日、待つ間に画面を離れた場合を試す。
 - 効果は、入れる前後の28日で「新しい評価の件数 ÷ 使った端末の数」と平均星、しつこいという口コミを比べる。呼んだ回数は端末内で数えられるが、外へ送るなら「データの収集なし」の表示を見直す。
 - 一度に変えるのは、場面か回数のどちらか1つ。評価が少ないうちは、1〜2件の差で判断しない。

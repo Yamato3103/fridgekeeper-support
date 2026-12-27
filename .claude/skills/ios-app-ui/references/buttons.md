@@ -4,7 +4,7 @@
 
 ## 1. 場所の決め方
 
-次の順で決める。上が優先。
+次の順で決める。上が優先。左右は、日本語や英語のように左から読む言語の場合。右から読む言語では逆になるので、コードでは left/right でなく leading/trailing で指定する。
 
 1. **iPhoneの慣習**: 戻るは左上、シートのキャンセルは上の左、完了は上の右。【公式】
 2. **使う回数**: 一番多い操作は、画面の中央から下。Appleも「中央か下の方が届きやすく楽」と書いている（[公式](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios)）。
@@ -49,7 +49,7 @@
 
 - 横に並べるなら、よく選ぶ方が右、キャンセルが左。縦なら、よく選ぶ方が上、キャンセルが下（[公式](https://developer.apple.com/design/human-interface-guidelines/alerts)）。順番の違いによる時間差は約0.1秒と小さく、OSの慣習に従うのが一番よい（[NN/g](https://www.nngroup.com/articles/ok-cancel-or-cancel-ok/)）。
 - 下から出る選択肢では、削除を上、キャンセルを下。長押しメニューでは削除を最後（[選択肢](https://developer.apple.com/design/human-interface-guidelines/action-sheets)、[長押し](https://developer.apple.com/design/human-interface-guidelines/context-menus)）。
-- 目立つボタンは1画面に1〜2個。**一番よく選ばれる操作でも、削除は主役の見た目にしない**。読まずに目立つ方を押す人がいるため（[公式](https://developer.apple.com/design/human-interface-guidelines/buttons)）。
+- 目立つボタンは1画面に1〜2個。**普通の画面では、一番よく選ばれる操作でも削除を主役（塗りつぶし）にしない**。読まずに目立つ方を押す人がいるため（[公式](https://developer.apple.com/design/human-interface-guidelines/buttons)）。下から出る選択肢の中では、赤い文字で危険だと分かるようにして上に置く。
 - 上のツールバーは詰め込まない。完了・閉じる・保存は他の印と別の囲みにする（[公式](https://developer.apple.com/design/human-interface-guidelines/toolbars)）。
 
 ## 5. 印と言葉
@@ -61,7 +61,7 @@
 
 ## 6. スワイプ・長押し・「…」
 
-- 近道として使い、**同じ操作を見えるボタンでも必ず用意する**（[公式](https://developer.apple.com/design/human-interface-guidelines/gestures)）。
+- 近道として使う。大事な操作をスワイプなどだけに頼らない（[公式](https://developer.apple.com/design/human-interface-guidelines/gestures)）。長押しメニューの項目は、普通の画面からもできるようにする（[公式](https://developer.apple.com/design/human-interface-guidelines/context-menus)）。画面を送るだけの動きに、代わりのボタンは要らない。
 - 同じToDoの操作を初めて使う30人で比べた実験では、誤りはスワイプ中心のアプリが50件、ボタン中心が19件。後半では差がほぼ消えた（[研究](https://dl.gi.de/bitstreams/1a53ea36-d39c-40d1-a8dc-f274d443e23b/download)）。慣れれば使えるが、最初につまずく。
 - スワイプは削除のように広まったものに絞り、左右の意味を画面ごとに変えない（[NN/g](https://www.nngroup.com/articles/contextual-swipe/)）。
 - 「…」は優先度の低い操作だけ。中身は予想されないので、主な操作を入れない（[NN/g](https://www.nngroup.com/articles/contextual-menus-guidelines/)）。
