@@ -140,7 +140,14 @@ def check(fields, notes):
                 errors.append(f"{name}: 他のOS・ストアへの言及「{OTHER_OS.search(text).group()}」を外してください")
         if name == "サブタイトル" and len(text) < 15:
             warns.append(f"{name}: {len(text)}字。枠が余っています")
+        if re.search(r"(満足度|リピート率|継続率|推奨)[^。\n]{0,8}\d+(\.\d+)?\s*[%％]", text):
+            warns.append(f"{name}: 満足度などの割合は、調査の対象・方法・時期を示せるときだけ使えます")
         if desc:
+            long = [s.strip() for s in re.split(r"[。！？!?\n]", text) if len(s.strip()) > 60 and "http" not in s]
+            if long:
+                warns.append(f"{name}: 60字を超える文が{len(long)}つあります（「{long[0][:20]}…」）。論点が1つか確認してください")
+            if not play and re.search(r"[¥￥]\s*\d|\d\s*円", text):
+                warns.append(f"{name}: 具体的な金額があります。Appleは説明文に価格を書かないよう勧めています")
             top = [x.strip() for x in text.splitlines() if x.strip()][:3]
             if "アプリ" not in "".join(top):
                 warns.append(f"{name}: 最初の3行に「◯◯アプリ」がなく、何のアプリか伝わりにくいです")

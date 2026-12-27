@@ -15,7 +15,7 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 - **選んでもらうのは、説明文の最初の一文。** 続きは開いた人しか読まない。最初の一文だけで何ができるか分かるようにし、続く1〜2文で利点を足す。3行・120字以内は目安で、見える範囲は端末で変わる。
 - **先に目に入るのは、スクリーンショットの1〜3枚目。** 検索結果に最大3枚並ぶので（向き、動画、検索結果用の素材の有無で変わる）、1枚目だけでも用途が分かるようにし、大きな文字で「何のアプリか・何が楽になるか」を伝える。
 
-数字の根拠は [references/benchmarks.md](references/benchmarks.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、検索対策と競合調査は [references/aso.md](references/aso.md)、画像の作成とアイコンは [references/design.md](references/design.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)、名前とサブタイトルの見直し例は [examples/name-subtitle.md](examples/name-subtitle.md)、情報源と更新の手順は [references/sources.md](references/sources.md)。
+数字の根拠は [references/benchmarks.md](references/benchmarks.md)、コピーの作り方は [references/copywriting.md](references/copywriting.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、検索対策と競合調査は [references/aso.md](references/aso.md)、画像の作成とアイコンは [references/design.md](references/design.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)、名前とサブタイトルの見直し例は [examples/name-subtitle.md](examples/name-subtitle.md)、情報源と更新の手順は [references/sources.md](references/sources.md)。
 
 ## 手順
 
@@ -23,7 +23,7 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
    **公開済みのアプリは、変更前の数字も残す。** App Store Connectで直近28日とその前の28日の表示回数、ページ閲覧、初回ダウンロード、流入元を見て、どこで減っているかを先に判断する（読み方は aso.md の8）。数字がもらえなければ、案は仮説だと明記する。
 2. **狙う検索語を決める。** [references/aso.md](references/aso.md) を読む。`keyword_suggest.py` で**実際に使われている言い方**を集め（頭で考えた語だけで決めない）、`keyword_check.py` で上位の強さと今の順位を調べる。評価が100件未満のアプリは、1語の激戦区より「賞味期限管理」「買い物リスト お店別」のような細かい語を狙う。ルーティン／ルーチンのように書き方で結果が変わる語は、両方を調べる。
 3. **競合を読む。** `competitor_report.py` で狙う語の上位を見て、共通する語・料金・星3以下の不満を書き出す。競合の不満のうち自分のアプリでは起きないものか、自分にしかない使い勝手を1つ選ぶ。これが冒頭の材料になる。
-4. **下の「掲載文の構成」の順に書く。** 出力は `examples/fridgekeeper.md` と同じ見出しのMarkdownにする。
+4. **下の「掲載文の構成」の順に書く。** 名前、サブタイトル、1行目、画像の見出しは [references/copywriting.md](references/copywriting.md) の手順で、切り口の違う案を10ほど出してから選ぶ。出力は `examples/fridgekeeper.md` と同じ見出しのMarkdownにする。
 5. **スクリーンショットの案を作る。** 下の「スクリーンショット」の節に沿って、順番・見出し・補足・撮る画面を表にする。文章だけを頼まれた場合は省く。
 6. **画像を作る。** 画面の画像があれば [references/design.md](references/design.md) を読み、`design.json` を書いて `make_screenshots.py` で提出用を作る。`icon_check.py` と `search_preview.py` で競合と並べ、**できた画像を必ず開いて見て**直す。画面の画像がなければ、撮る画面の一覧を渡す。
 7. **検査する。** `python3 scripts/check_listing.py <ファイル>` でエラーを0にし、警告は1件ずつ直すか、残す理由を書く。続けて**目で照合する**: 機能・料金・許可の一覧と、名前・説明文・画像の1文ずつを突き合わせ、存在しない機能、できすぎた約束、読み違えられる文がないか確かめる。スクリプトはこれを検出できないので、合格だけで提出可能と判断しない。
@@ -48,12 +48,12 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 1. **冒頭（最大3行・合計120字以内）**
    - 1行目: 利用者が得る変化を40字以内で。場面が浮かぶ具体的な言葉で書く。問いかけの形でもよい。
    - 2行目: 「〜を〜する**◯◯アプリです**」。何のアプリかを言い切る。
-   - 3行目: 確認できる実績（DL数・受賞）。なければ、手順3で選んだ使い勝手をもう1つ。
+   - 3行目: 手順3で選んだ使い勝手をもう1つ。受賞やDL数は、公式の勧めに合わせてプロモーションテキストか末尾に置く。
 2. **できること**: 3〜5項目の箇条書き。1項目1行。
 3. **主な機能**: 見出しは機能名でなく**結果**にする（「通知機能」→「切れる3日前にお知らせ」）。本文は1〜3行。使う頻度が高い順。
 4. **こんな方におすすめ**: 4〜6項目。属性（主婦の方）でなく**困っている場面**（同じ調味料をまた買ってしまう）で書く。
 5. **安心**: 広告の有無、登録の要否、データの保存先、機種変更。冒頭は用途に使い、条件面はここにまとめる。
-6. **料金**: 無料でできる範囲 → 有料で増えること → 買い切りか月額か。自動更新がある場合は期間・価格・解約方法も書く。
+6. **料金**: 無料でできる範囲 → 有料で増えること → 買い切りか月額か。自動更新がある場合は期間と解約方法も書く。Appleは説明文に具体的な金額を書かないよう勧めているので、金額は書かず、アプリ内で確認できると案内する。
 7. **必要な許可・注意**: 位置情報、通知、iCloudなど。
 8. **問い合わせ先とURL**: 規約、プライバシーポリシー。
 
@@ -84,8 +84,9 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 
 - **登録数などに上限がある** → 無料の範囲と件数を「料金」に必ず書く。上限がないなら、それを書く（競合への不満で最も多い）。
 - **評価が30件未満** → 掲載文と一緒に、評価の依頼を出す場面と更新の予定も提案する。検索で上に出たアプリほど、評価の件数が多かった（aso.md の2）。
-- **実績の数字がある** → 1行目か直後に置き、時点と出典を文末に注記する。
+- **実績の数字がある** → プロモーションテキストか説明文の末尾に置き、時点と出典を注記する（Appleの勧め）。人気アプリには冒頭に置く例も多いが、人気だから書ける項目でもあるので、冒頭に置くのは依頼者が望むときだけにする。
 - **実績がまだない** → 数字には触れず、機能の具体的な数（「1タップ」「3日前と当日」）で信頼を作る。
+- **悩みの言葉で始めたくなった** → できることから始める。日本の人気アプリの1行目には、困りごとの語が少なかった（copywriting.md の5）。
 - **「簡単」「シンプル」と書きたくなった** → 何が簡単かを動作で書く（「選んでタップするだけ」「撮るだけ」）。
 - **機能を絞ったアプリ** → 省いたものを強みとして先に言う（「複数リストや期限設定などを省き、1つのリストにサッとメモ」）。
 - **有料機能を紹介する** → 購入が必要なことと、**確認できた課金の形**（買い切り、月額、年額）をその項目の中に書く。分からなければ推測せず要確認にする。
@@ -105,7 +106,8 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 
 - 名前・サブタイトルに価格を入れない。結果を保証する言い方（「絶対に」「〜がいらなくなる」）は、機能の事実に置き換える。他社の商標やアプリ名をどの欄にも入れない。
 - App Storeの文で他のモバイルOSに触れない。
-- 最上級や「No.1」は、調査元・時期・対象を注記できるときだけ使う。
+- 最上級、「No.1」、「満足度◯%」は、調査元・時期・対象を注記でき、調査の方法も依頼者が示せるときだけ使う（copywriting.md の2）。
+- 有料や条件付きの機能は、その言葉のすぐ隣に条件を書く。
 - iOSの説明文で絵文字は使わない（調査した全アプリで0件）。見出し記号は ■ ◆ ▼ 【】 から1種類、箇条書きは ・ に統一する。
 
 規約は変わるので、提出前に [App Reviewガイドライン 2.3](https://developer.apple.com/app-store/review/guidelines/) と [Google Playのメタデータポリシー](https://support.google.com/googleplay/android-developer/answer/9898842?hl=ja) を確認する。

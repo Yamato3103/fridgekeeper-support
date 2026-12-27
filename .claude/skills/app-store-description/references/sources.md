@@ -28,6 +28,10 @@
 | Google Playの掲載情報の指針 | https://support.google.com/googleplay/android-developer/answer/13393723?hl=ja |
 | Google Playの新機能 | https://android-developers.googleblog.com/ と https://google.play/the-latest/ |
 
+## コピーの書き方
+
+公的・公式: [文化庁](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf)、[消費者庁の表示の調査一覧](https://www.caa.go.jp/policies/policy/representation/fair_labeling/survey/index.html)、[Apple HIG](https://developer.apple.com/design/human-interface-guidelines/writing)。研究と実例の出どころと限界は copywriting.md の3と4に書いた。
+
 ## 外部（段3）
 
 | 場所 | 使いどころ | 気をつけること |
