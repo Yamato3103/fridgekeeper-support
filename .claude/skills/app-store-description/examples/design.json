@@ -17,7 +17,7 @@
   "shots": [
     {"title": "冷蔵庫の中身を/期限の近い順に", "strong": "期限の近い順", "label": "冷蔵庫管理アプリ 冷蔵庫キーパー", "screen": "screens/01.png"},
     {"title": "切れた食材は/選んでリストへ", "strong": "選んで", "note": "勝手には追加しません", "screen": "screens/02.png"},
-    {"title": "切れる3日前と/当日にお知らせ", "strong": "3日前", "note": "朝9時に届きます", "screen": "screens/03.png",
+    {"title": "期限の3日前と/当日にお知らせ", "strong": "3日前", "note": "朝9時に届きます", "screen": "screens/03.png",
      "zoom": {"box": [0.025, 0.318, 0.975, 0.507], "width": 0.9},
      "colors": {"background": ["#12305C", "#2F6299"], "text": "#FFFFFF", "note": "#D5E4F5", "accent": "#FFD66B"}},
     {"title": "開かなくても/期限をチェック", "strong": "期限をチェック", "note": "ホーム画面のウィジェット", "screen": "screens/04.png"},
