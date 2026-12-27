@@ -34,6 +34,17 @@
    - 選択できる `Text` は範囲で選べるようになった。自作の長押しやドラッグとぶつからないか見る。
    - iOS 27.1以降、`UIView` の既定の余白が0になった。
 
+## Androidにも出すとき（Google Play）
+
+iPhone版だけなら不要。移植を考え始めたら先に見る。
+
+- **新しい個人アカウントは、公開前に12人以上のテスターが14日間続けて参加するテストが必要**（2023年11月13日より後に作ったもの）。その後に申請し、審査がある（[公式](https://support.google.com/googleplay/android-developer/answer/14151465)）。人集めに時間がかかるので、開発の途中から頼んでおく。
+- 新規も更新も、Android 16（API 36）以上を対象にしたものだけ提出できる（2026年8月31日〜、[公式](https://support.google.com/googleplay/android-developer/answer/11926878)）。
+- 新しい個人アカウントは、Androidの実機を持っていることの確認がある（[公式](https://support.google.com/googleplay/android-developer/answer/10841920)）。
+- **2027年2月1日まで**：EU・英国の法律での事業者にあたるかどうかの申告。配信先に関係なく全員。事業者と答えると、個人でも住所と電話番号が公開される（[公式](https://support.google.com/googleplay/android-developer/answer/17594752)）。
+- 公開中のアプリは、Play Consoleで登録済みになっているか見る。未登録は世界中で削除の対象（期限は2026年9月30日、99%は自動で登録済み。[公式](https://support.google.com/googleplay/android-developer/answer/17134731)）。
+- 2027年1月27日から、位置情報は必要な最小の範囲だけに限られる（[方針の期限表](https://support.google.com/googleplay/android-developer/table/12921780)）。
+
 ## 提出前の点検表
 
 **動作**
