@@ -153,6 +153,8 @@ def check(fields, notes):
                 warns.append(f"{name}: 最初の3行に「◯◯アプリ」がなく、何のアプリか伝わりにくいです")
             if not play and len(top[0]) > 40:
                 warns.append(f"{name}: 1行目が{len(top[0])}字。40字以内が目安です")
+            if m := re.search("忘れ|面倒|めんどう|悩|困|無駄|ムダ|うっかり|不安", top[0]):
+                warns.append(f"{name}: 1行目に困りごとの語「{m.group()}」があります。できることから始められないか検討してください")
             if not play and len("".join(top)) > 120:
                 warns.append(f"{name}: 最初の3行が{len(''.join(top))}字。120字以内が目安です")
             if not play and re.search("広告(なし|は?ありません)|(登録|アカウント)[^。]{0,4}(不要|なし)|買い切り", "".join(top)):

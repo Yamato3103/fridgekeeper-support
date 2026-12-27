@@ -32,6 +32,8 @@
 
 公的・公式: [文化庁](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf)、[消費者庁の表示の調査一覧](https://www.caa.go.jp/policies/policy/representation/fair_labeling/survey/index.html)、[Apple HIG](https://developer.apple.com/design/human-interface-guidelines/writing)。研究と実例の出どころと限界は copywriting.md の3と4に書いた。
 
+使わなかったもの: シカゴ大の見出しの研究（2021年の草稿。著者が引用しないよう求めている）、販売業者のブログにある「◯%増」（件数や条件が書かれていない）、「見出し13字の法則」（元の論文を確かめられていない）。
+
 ## 外部（段3）
 
 | 場所 | 使いどころ | 気をつけること |
