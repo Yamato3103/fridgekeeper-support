@@ -10,16 +10,19 @@
 **Nielsen Norman Group**: [説明画面の実験（70人）](https://www.nngroup.com/articles/mobile-tutorials/)、[初回の案内](https://www.nngroup.com/articles/mobile-app-onboarding/)、[隠れたメニューの実験](https://www.nngroup.com/articles/hamburger-menus/)、[押せる範囲](https://www.nngroup.com/articles/touch-target-size/)、[権限のお願い](https://www.nngroup.com/articles/permission-requests/)、[確認の画面](https://www.nngroup.com/articles/confirmation-dialog/)、[下から出るシート](https://www.nngroup.com/articles/bottom-sheet/)、[空の画面](https://www.nngroup.com/articles/empty-state-interface-design/)、[−／＋の部品](https://www.nngroup.com/articles/input-steppers/)、[日付の入力](https://www.nngroup.com/articles/date-input/)、[待ち時間](https://www.nngroup.com/articles/progress-indicators/)、[ダークモード](https://www.nngroup.com/articles/dark-mode/)、[Liquid Glassの評価](https://www.nngroup.com/articles/liquid-glass/)
 **Baymard**: [入力欄を分けない](https://baymard.com/blog/mobile-form-usability-single-input-fields)、[キーボードの種類](https://baymard.com/blog/mobile-touch-keyboards)（2015年、通販サイト）
 
+**ボタンの配置（buttons.md）**: Apple の [Designing for iOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios)、[Gestures](https://developer.apple.com/design/human-interface-guidelines/gestures)、[Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus)、[Action sheets](https://developer.apple.com/design/human-interface-guidelines/action-sheets)。[持ち方の観察](https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php)と[押す正確さ](https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php)（Hoober）、[親指と的の大きさ](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/parhi-mobileHCI06.pdf)（Parhi他）、[スワイプとボタン](https://dl.gi.de/bitstreams/1a53ea36-d39c-40d1-a8dc-f274d443e23b/download)（Heuwing他）、[印と言葉](https://www.cs.ubc.ca/~joanna/papers/BIT2009_Leung_McGrenere_Graf.pdf)（Leung他）、[丸い「＋」](https://stevejones.io/img/projects/honors-thesis/SteveJones-Honors-Thesis.pdf)（卒業論文）、NN/g の各記事（本文中にリンク）。論文は要点の抜き読み
+
 ## 概要だけ読んだもの
 - [838人の調査](https://arxiv.org/abs/2502.11069): 使いやすさの要素のうち「効率」が特に重要と答えられた（本人の回答で、実際の行動ではない）
 - [第一印象の実験](https://research.google/pubs/pub38315/): Webの画面119枚。複雑さが低く、その種類らしい見た目ほど好まれ、50ミリ秒以内に影響が出た（アプリではない）
-- [片手で届く範囲の研究](https://arxiv.org/abs/2208.08734)
+- [片手で届く範囲の研究](https://arxiv.org/abs/2208.08734)（8人・全員右利き。操作バーを親指側へ寄せる比較）
+- Perry と Hourcade（2008年）の親指1本の実験: 端の方が正確だったという報告。buttons.md で食い違いとして扱う
 
 ## 検索の要約だけで、本文未読
-- [親指の操作と的の大きさ（Parhi他 2006）](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/parhi-mobileHCI06.pdf): 9.2mmの出典。NN/gの記事でも引用を確認
+- 高齢者に必要な的の大きさ（Leitão と Silva 2012年）: 原文を取得できず、数字は使っていない
 - [Androidアプリの問題と評価の関係](https://ics.uci.edu/~iftekha/publication/accessibility-issues-in-android-apps-state-of-affairs-sentiments-and-ways-forward)
 
 ## 確かめられなかったこと
 - 画面の変更で、App Storeの評価やダウンロードがどれだけ変わるか
-- 右下の「＋」が他の場所より優れているという直接の実験
+- 右下の「＋」が他の場所より優れているという十分な規模の実験（各20人の卒業論文だけ見つかった）
 - Material Designの本文（通信の制限で未取得。Androidの48dpは[Android公式の指針](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility)で確認）

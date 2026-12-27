@@ -1,6 +1,6 @@
 ---
 name: ios-app-ops
-description: Use when planning, submitting, monetizing or running an iPhone app as an individual developer — 審査, リジェクト, 却下, 提出前チェック, 提出期限, 年齢区分, プライバシーポリシー, プライバシー表示, 個人情報, 特商法, 商標, 手数料, Small Business Program, 課金, サブスク, 買い切り, 広告, AdMob, 税, 継続率, 通知, アラーム, 評価のお願い, レビュー返信, TestFlight, 段階公開, クラッシュ, 起動時間, データ移行, バックアップ, アップデート計画. 掲載文・スクリーンショット・アイコンは app-store-description、画面設計は ios-app-ui を使う.
+description: Use when planning, submitting, monetizing or running an iPhone app as an individual developer — 審査, リジェクト, 却下, 提出前チェック, 提出期限, 年齢区分, プライバシーポリシー, プライバシー表示, 個人情報, 特商法, 商標, 手数料, Small Business Program, 課金, サブスク, 買い切り, 広告, AdMob, 税, 継続率, 通知, アラーム, 評価のお願い, レビュー依頼のタイミングと頻度, requestReview, レビュー返信, TestFlight, 段階公開, クラッシュ, 起動時間, データ移行, バックアップ, アップデート計画. 掲載文・スクリーンショット・アイコンは app-store-description、画面設計は ios-app-ui を使う.
 ---
 
 # iPhoneアプリの開発・公開・運用（個人開発向け）
@@ -17,7 +17,8 @@ description: Use when planning, submitting, monetizing or running an iPhone app 
 | 審査に通す、却下に対応する | [references/review.md](references/review.md) |
 | 課金・広告・手数料・税を決める | [references/money.md](references/money.md) |
 | プライバシー、特商法、商標を確かめる | [references/japan-law.md](references/japan-law.md) |
-| 通知、継続、評価の頼み方を決める | [references/growth.md](references/growth.md) |
+| 通知、継続、口コミへの返信を決める | [references/growth.md](references/growth.md) |
+| レビュー（評価）をいつ・何回お願いするか決める | [references/review-prompt.md](references/review-prompt.md) |
 | 消えない・落ちない・遅くないを確かめる | [references/quality.md](references/quality.md) |
 | 公開中の6本で次にやること | [examples/six-apps-actions.md](examples/six-apps-actions.md) |
 | 出典と、確認できていないこと | [references/sources.md](references/sources.md) |
