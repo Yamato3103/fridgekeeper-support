@@ -9,6 +9,8 @@
 - **研究**：節酒アプリの通知試験（JMIR 2023、英国の成人350人ほか）。要旨を確認。用途も国も違う。
 - **業界調査**：RevenueCat 2026（同社を使うアプリだけ）、あるる調査（300人）。因果は分からない。
 - **個人の報告**：収益公開1件。
+- **自作6本**：[オニリマ](https://apps.apple.com/jp/app/id6792190357)、[スポットキーパー](https://apps.apple.com/jp/app/id6813890812)、[冷蔵庫キーパー](https://apps.apple.com/jp/app/id6792308089)、[One Step](https://apps.apple.com/jp/app/id6822746128)、[カイモノート](https://apps.apple.com/jp/app/id6841243773)、[次これ](https://apps.apple.com/jp/app/id6850692692)の日本のストアページ。
+- 全体をCodexに点検してもらい、11件を反映した。
 
 ## 本文を読めていない、または弱い根拠
 

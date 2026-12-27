@@ -26,10 +26,10 @@
 - 通知の中のボタンで済むようにする（「済み」「1時間後」）。
 
 **技術の落とし穴**
-- 端末に予約できるローカル通知は64件まで。超えた分は、近いものが残る（[公式、旧APIの説明](https://developer.apple.com/documentation/uikit/uilocalnotification)）。繰り返しは1件の繰り返し予約にし、残りは近い順に予約して、起動のたびに補充する。
+- 予約できるローカル通知には上限がある。旧APIの公式説明では、近いものから64件（[公式](https://developer.apple.com/documentation/uikit/uilocalnotification)）。今のAPIの文書に数字は見つからないので、対応するiOSごとに、65件以上を予約して残り方を実機で確かめる。繰り返しは1件の繰り返し予約にし、残りは近い順に予約して、起動のたびに補充する。**長く開かない人には補充できない**ので、何日先まで予約できているかを画面で伝える。
 - 許可を後から切られることがある。予約の前に毎回状態を見て、切れていれば画面に出す。
 - 予約、編集、削除、時差、夏時間、日付変更、再起動の後に、予約一覧が正しいかを試す。
-- **必ず気付いてほしいものには AlarmKit（iOS 26以降）。** 消音モードや集中モードでも鳴る。利用者の許可と、理由の文（`NSAlarmKitUsageDescription`）が必要で、無いと予約できない（[公式](https://developer.apple.com/documentation/alarmkit/scheduling-an-alarm-with-alarmkit)）。iOS 25以前の人には通知で代替する。
+- **消音・集中モードでも鳴らしたいものは、AlarmKit（iOS 26以降）を検討する。** 鳴ることと、本人が気付くことは別なので、掲載文で「必ず気付く」とは書かない。利用者の許可と、理由の文（`NSAlarmKitUsageDescription`）が必要で、無いと予約できない（[公式](https://developer.apple.com/documentation/alarmkit/scheduling-an-alarm-with-alarmkit)）。許可を断られた、取り消された、予約に失敗したときは画面で知らせる。iOS 26未満の人には通常の通知で代替する。
 
 ## 評価のお願い
 
