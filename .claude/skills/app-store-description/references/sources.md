@@ -30,7 +30,11 @@
 | Google Playの掲載情報の指針 | https://support.google.com/googleplay/android-developer/answer/13393723?hl=ja |
 | Google Playの新機能 | https://android-developers.googleblog.com/ と https://google.play/the-latest/ |
 
-## 検索の実測（方法と生データを公開。計測ツールの販売元）
+## 年間ランキング（日本、2026年）
+
+[Appleの一覧](https://apps.apple.com/jp/iphone/story/id6822888594)（iPhoneの無料・有料、各20本。並び順だけで、件数や選び方の説明はない）。無料の上位はChatGPT、Google Gemini、setlog。
+
+## 検索の実測（方法と集計を公開。1回ごとの生データは見つからず。計測ツールの販売元）
 
 ASO Gauge: [検索が読む欄](https://asogauge.com/app-store-search-fields/)、[名前](https://asogauge.com/app-name-study/)、[評価](https://asogauge.com/app-store-ratings-ranking/)、[俗説の検証](https://asogauge.com/aso-myths/)（いずれも2026年12月、本文を確認）。検索の仕組みは予告なく変わるので、計測日を添えて使う。
 

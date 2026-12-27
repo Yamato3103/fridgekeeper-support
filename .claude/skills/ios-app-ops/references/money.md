@@ -38,6 +38,10 @@
 
 サブスクを出しているなら、解約画面に価値を伝える文や割引を出せる[引き止めメッセージ](https://developer.apple.com/news/?id=fk9ps3gv)がある（2026年11月〜）。
 
+**買い切りの有料アプリから「無料＋課金」へ移すとき**は、`AppTransaction` で最初に買った版を調べ、すでに買った人には追加の支払いなしで使えるようにする（[相談会](https://developer.apple.com/videos/play/wwdc2026/8010/)）。
+
+**AI機能の費用**：Small Business Programの加入者で、全アプリの初回ダウンロードが累計200万未満なら、Private Cloud Compute上のAppleのAIモデルをAPI費用なしで使える（[公式](https://developer.apple.com/app-store/whats-new/)）。外部のAIへ送る場合は、その守りは及ばないので、送り先を示して許可を得る。
+
 ## 課金画面の最低条件
 
 - 何が増えるか、価格、期間、自動で更新されるか、いつ請求されるかを、買うボタンの近くに書く。

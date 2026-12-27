@@ -6,7 +6,7 @@
 
 ここからの使い方：登録なしで使える、小さい、通知は選べる、の3つは、本当なら掲載文でも言う価値がある。
 
-継続率の「業界平均」は資料ごとに大きく違うので使わない。App Store Connectの[同種アプリとの比較](https://developer.apple.com/app-store-connect/analytics/)で、自分の位置を見る。
+継続率の「業界平均」は資料ごとに大きく違うので使わない。App Store Connectの[同種アプリとの比較](https://developer.apple.com/app-store-connect/analytics/)で、自分の位置を見る。2026年3月から、同じ時期に入れた人のまとまりごとの継続や、課金の指標も見られる（[公式](https://developer.apple.com/news/?id=hh6v4b55)）。件数が少ないと表示されないことがある。
 
 ## 最初の1分
 
@@ -41,7 +41,7 @@
 
 ## 見つけてもらう
 
-- 大きな更新や新作は、App Store Connectの「おすすめ候補の推薦」で知らせる。最低2週間前、広く狙うなら最大3か月前（[公式](https://developer.apple.com/app-store/getting-featured/)）。個人でも出せる。
+- 大きな更新や新作は、App Store Connectの「おすすめ候補の推薦」で知らせる。最低2週間前、広く狙うなら最大3か月前（[公式](https://developer.apple.com/app-store/getting-featured/)）。個人でも出せる。担当者によると、数の多い種類は選ばれにくく、新しさ・面白さと質の高い絵が助けになる（[相談会](https://developer.apple.com/videos/play/wwdc2026/8010/)）。
 - 検索での見つけやすさは `app-store-description` の aso を使う。
-- **Siriから使えるようにする**（まだ試作段階）。2026年11月から、どのアプリもApp Intentsで内容と操作をSiri AIに渡せる開発者向けの試用版が出ている。日本語も対応言語に入る（[公式](https://developer.apple.com/news/?id=gdk2umrf)）。「牛乳を買い物リストに足して」のような、声で頼みたい操作が1つあるアプリから。見つけてもらえる効果はまだ分からない。
+- **Siriから使えるようにする**（まだ試作段階）。2026年11月から、どのアプリもApp Intentsで内容と操作をSiri AIに渡せる開発者向けの試用版が出ている。日本語も対応言語に入る（[公式](https://developer.apple.com/news/?id=gdk2umrf)）。「牛乳を買い物リストに足して」のような、声で頼みたい操作が1つあるアプリから。**試せるのは開発中の版とTestFlightの内部テスターだけ**で、App Storeの利用者にはまだ届かない（[iOS 27.3](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_3-release-notes)）。見つけてもらえる効果もまだ分からない。
 - **アプリを作り直して別のアプリにするとき**は、App Replacement（iOS 27.2以降）で、利用者のデータとホーム画面の位置を新しい方へ移せる。同じ開発者・同じ目的のアプリに限り、Appleへの申請が要る（[公式](https://developer.apple.com/news/migrate-users-with-app-replacement)）。

@@ -21,11 +21,18 @@
 
 提出できるかだけでなく、起動と見た目が変わる。期限の直前でなく、小さな更新で先に試す。
 
-1. **起動画面の設定がないと、アップロードで弾かれる。** Info.plistに `UILaunchScreen` か `UILaunchStoryboardName` などが要る（エラー ITMS-90870、[公式](https://developer.apple.com/documentation/technotes/tn3208-preparing-your-apps-launch-screen-to-meet-app-store-requirements)）。XcodeのSwiftUIのひな形には初めから入っている。
+1. **起動画面の設定がないと、アップロードで弾かれる。** Info.plistに `UILaunchScreen` か `UILaunchStoryboardName` などが要る（エラー ITMS-90870、[公式](https://developer.apple.com/documentation/technotes/tn3208-preparing-your-apps-launch-screen-to-meet-app-store-requirements)）。新しいSwiftUIのプロジェクトでは、`Generate Info.plist File` と `Launch Screen (Generation)` の設定が有効なら自動で入る。提出するビルドのInfo.plistで確かめる。
 2. **古い起動の仕組み（app lifecycle）のままだと、起動しなくなる。** UIKitのアプリは `UISceneDelegate` へ移す（[Apple WWDC26](https://developer.apple.com/videos/play/wwdc2026/278/)）。SwiftUIの `App` で始まるアプリも、UIKitの部分に古い書き方が残っていないか見る。
 3. **`UIDesignRequiresCompatibility` は無視される**（[公式](https://developer.apple.com/documentation/bundleresources/information-property-list/uidesignrequirescompatibility)）。iOS 26の見た目を先送りしていたアプリは、一度に新しい見た目になる。
 4. **画面の大きさが使っている途中で変わる。** iPhone Duoの開閉、iPadでの表示、Macへのミラーリング。直し方は `ios-app-ui` の guidelines.md の10。
 5. 古いiOSの実機でも、起動・保存・購入・通知を通す。
+6. **細かい変更で崩れる所を見る**（[iOS 27](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes)、[27.2](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_2-release-notes)のリリースノート）。
+   - `TabView` の選択が、隠したタブを指していると落ちることがある。条件でタブを出し分けているアプリは必ず試す。
+   - `canOpenURL:` は非推奨。先に調べず、開いてみて失敗したときの表示を用意する。
+   - `statusBarFrame` など古い寸法の値は、使えない値で返ることがある。
+   - シートやポップオーバーは、親の `controlSize` などを引き継がない。
+   - 選択できる `Text` は範囲で選べるようになった。自作の長押しやドラッグとぶつからないか見る。
+   - iOS 27.1以降、`UIView` の既定の余白が0になった。
 
 ## 提出前の点検表
 
@@ -49,7 +56,7 @@
 - [ ] サポートのページが開け、連絡手段がある
 
 **審査メモ**
-- [ ] 新しい機能を具体的に書いた。「不具合修正」だけで新機能を隠していない
+- [ ] 新しい機能を具体的に書いた（日本語でよい）。「不具合修正」だけで新機能を隠していない
 - [ ] 特別な手順（場所に近づく、期限の日になる等）が必要な機能は、試し方か動画を付けた
 - [ ] 誰のための何のアプリか、試した機種とOS、使っている外部サービス、国による違いの有無を書いた（[公式](https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review)）
 

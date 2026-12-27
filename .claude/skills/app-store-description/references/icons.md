@@ -41,6 +41,13 @@ iOS 27とIcon Composerの今の版（[公式の説明](https://developer.apple.c
 - **屈折はiOS 26以前では見えない。** 屈折がなくても形が分かる絵にし、古い版の見え方も確かめる。
 - iOS 26より前の版には、Xcodeが似た見た目の画像を自動で作る。前の絵をそのまま残したいときは、従来の画像形式（asset catalog）を使い続ける。
 
+[Icon Composerの相談会](https://developer.apple.com/videos/play/wwdc2026/8012/)（WWDC26）でAppleの担当者が挙げた点【公式】：
+- 一番多い失敗は**複雑すぎること**。最小の大きさ、実際のホーム画面、屋外の明るさの3つで見る。
+- 色つき表示のときは、前の絵の一部を白に近く残す。色の違いだけで形を分けない。
+- 層はどれもキャンバス全体の大きさのSVGで書き出すと、位置がずれない。
+- `.icon` ファイルは asset catalog の外に置き、使わなくなった古いアイコンを消す。
+- 前の版で作ったファイルは描き方が自動で新しくなるが、「透明さを下げる」設定での見え方は自動で直らない。開いて見直す。
+
 **Google Play**（[仕様](https://developer.android.com/distribute/google-play/resources/icon-design-specifications)、[メタデータの方針](https://support.google.com/googleplay/android-developer/answer/9898842?hl=ja)、[端末用のアイコン](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive)）
 
 - ストア用は512×512、32ビットPNG、sRGB、1024KBまで。全面の正方形で、角丸と影は付けない（自動で付く）。
