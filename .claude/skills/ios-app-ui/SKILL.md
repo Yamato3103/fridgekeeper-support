@@ -1,6 +1,6 @@
 ---
 name: ios-app-ui
-description: Use when designing, building, reviewing or improving the in-app screens of an iPhone app — UI, デザイン, 画面設計, 画面レビュー, 配色, 文字サイズ, コントラスト, タブ, ボタンの配置, 押し間違い, 片手操作, 追加ボタン, 一覧, 入力フォーム, 空の画面, 初回起動, オンボーディング, 通知や権限のお願い, 広告や課金画面の置き方, ダークモード, ウィジェット, アクセシビリティ, 「使いにくい」「見づらい」の改善. ストアの掲載文やスクリーンショット画像は app-store-description を使う.
+description: Use when designing, building, reviewing or improving the in-app screens of an iPhone app — UI, デザイン, 画面設計, 画面レビュー, 配色, 文字サイズ, コントラスト, タブ, ボタンの配置, 押し間違い, 片手操作, 追加ボタン, 一覧, 入力フォーム, 空の画面, 初回起動, オンボーディング, 通知や権限のお願い, 広告や課金画面の置き方, ダークモード, ウィジェット, アクセシビリティ, 「使いにくい」「見づらい」の改善. 冷蔵庫キーパー、カイモノート、オニリマ、スポットキーパー、One Step、次これ（Next Step）は依頼者が公開中のiPhoneアプリで、点検済みの記録がこの中にある。配置の相談だけで、コードや画像がなくても使う。企画・相談用の汎用スキル（brainstormingなど）を使う場合も、答える前に必ずこれも読む。ストアの掲載文やスクリーンショット画像は app-store-description を使う.
 ---
 
 # iPhoneアプリの画面設計と点検

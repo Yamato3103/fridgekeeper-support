@@ -1,6 +1,6 @@
 ---
 name: ios-app-ops
-description: Use when planning, submitting, monetizing or running an iPhone app as an individual developer — 審査, リジェクト, 却下, 提出前チェック, 提出期限, 年齢区分, プライバシーポリシー, プライバシー表示, 個人情報, 特商法, 商標, 手数料, Small Business Program, 課金, サブスク, 買い切り, 広告, AdMob, 税, 継続率, 通知, アラーム, 評価のお願い, レビュー依頼のタイミングと頻度, requestReview, レビュー返信, TestFlight, 段階公開, クラッシュ, 起動時間, データ移行, バックアップ, アップデート計画. 掲載文・スクリーンショット・アイコンは app-store-description、画面設計は ios-app-ui を使う.
+description: Use when planning, submitting, monetizing or running an iPhone app as an individual developer — 審査, リジェクト, 却下, 提出前チェック, 提出期限, 年齢区分, プライバシーポリシー, プライバシー表示, 個人情報, 特商法, 商標, 手数料, Small Business Program, 課金, サブスク, 買い切り, 広告, AdMob, 税, 継続率, 通知, アラーム, 評価のお願い, レビュー依頼のタイミングと頻度, requestReview, レビュー返信, TestFlight, 段階公開, クラッシュ, 起動時間, データ移行, バックアップ, アップデート計画. 冷蔵庫キーパー、カイモノート、オニリマ、スポットキーパー、One Step、次これ（Next Step）は依頼者が公開中のiPhoneアプリで、点検済みの記録がこの中にある。掲載文・スクリーンショット・アイコンは app-store-description、画面設計は ios-app-ui を使う.
 ---
 
 # iPhoneアプリの開発・公開・運用（個人開発向け）
