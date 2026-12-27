@@ -15,7 +15,7 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 - **選んでもらうのは、説明文の最初の一文。** 続きは開いた人しか読まない。最初の一文だけで何ができるか分かるようにし、続く1〜2文で利点を足す。3行・120字以内は目安で、見える範囲は端末で変わる。
 - **先に目に入るのは、スクリーンショットの1〜3枚目。** 検索結果に最大3枚並ぶので（向き、動画、検索結果用の素材の有無で変わる）、1枚目だけでも用途が分かるようにし、大きな文字で「何のアプリか・何が楽になるか」を伝える。
 
-数字の根拠は [references/benchmarks.md](references/benchmarks.md)、コピーの作り方は [references/copywriting.md](references/copywriting.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、検索対策と競合調査は [references/aso.md](references/aso.md)、画像の作成とアイコンは [references/design.md](references/design.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)、名前とサブタイトルの見直し例は [examples/name-subtitle.md](examples/name-subtitle.md)、情報源と更新の手順は [references/sources.md](references/sources.md)。
+数字の根拠は [references/benchmarks.md](references/benchmarks.md)、コピーの作り方は [references/copywriting.md](references/copywriting.md)、言い回しの実例は [references/patterns.md](references/patterns.md)、スクリーンショットは [references/screenshots.md](references/screenshots.md)、検索対策と競合調査は [references/aso.md](references/aso.md)、画像の作成は [references/design.md](references/design.md)、アイコンの作り方と点検は [references/icons.md](references/icons.md)、完成例は [examples/fridgekeeper.md](examples/fridgekeeper.md)、名前とサブタイトルの見直し例は [examples/name-subtitle.md](examples/name-subtitle.md)、情報源と更新の手順は [references/sources.md](references/sources.md)。
 
 ## 手順
 
@@ -26,6 +26,7 @@ description: Use when writing, rewriting, reviewing or localizing App Store or G
 4. **下の「掲載文の構成」の順に書く。** 名前、サブタイトル、1行目、画像の見出しは [references/copywriting.md](references/copywriting.md) の手順で、切り口の違う案を10ほど出してから選ぶ。出力は `examples/fridgekeeper.md` と同じ見出しのMarkdownにする。
 5. **スクリーンショットの案を作る。** 下の「スクリーンショット」の節に沿って、順番・見出し・補足・撮る画面を表にする。文章だけを頼まれた場合は省く。
 6. **画像を作る。** 画面の画像があれば [references/design.md](references/design.md) を読み、`design.json` を書いて `make_screenshots.py` で提出用を作る。`icon_check.py` と `search_preview.py` で競合と並べ、**できた画像を必ず開いて見て**直す。画面の画像がなければ、撮る画面の一覧を渡す。
+   **アイコン**は [references/icons.md](references/icons.md) の手順で作り、点検表で確かめる（例: [examples/six-icons-review.md](examples/six-icons-review.md)）。アイコンだけの依頼なら、この手順1と3のあと、ここだけ行えばよい。
 7. **検査する。** `python3 scripts/check_listing.py <ファイル>` でエラーを0にし、警告は1件ずつ直すか、残す理由を書く。続けて**目で照合する**: 機能・料金・許可の一覧と、名前・説明文・画像の1文ずつを突き合わせ、存在しない機能、できすぎた約束、読み違えられる文がないか確かめる。スクリプトはこれを検出できないので、合格だけで提出可能と判断しない。
 8. **渡す。** 完成文に、要確認の一覧、変えた理由（既存文がある場合）、公開後に何を比べるかを添える。提出する文と、競合の分析などの内部メモは分けて書く。
 
@@ -131,7 +132,7 @@ python3 scripts/fetch_listings.py chart 6023 --limit 30
 python3 scripts/fetch_screenshots.py search "賞味期限" --limit 6 --out 一覧.png
 # 提出用のスクリーンショットを作る（以下3つはPillowが必要。初回に registry.npmjs.org から書体を取得する）
 python3 scripts/make_screenshots.py design.json --out 出力先
-# アイコンを小さくした見え方と、競合との並び
+# アイコンを小さくした見え方、競合との並び、色の近い競合
 python3 scripts/icon_check.py icon.png --search "冷蔵庫管理アプリ" --app <アプリID> --out icon_check.png
 # 検索結果で競合と並んだときの見え方
 python3 scripts/search_preview.py design.json --shots 出力先 --search "冷蔵庫管理アプリ" --out search_preview.png
